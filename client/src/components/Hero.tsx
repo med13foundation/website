@@ -4,9 +4,12 @@ import heroBackground from "@assets/generated_images/Family_unity_hope_backgroun
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { proofItems } from "@/content/proof";
+import { getNextEvent } from "@/config/events";
+import { useLocalDate } from "@/hooks/use-local-date";
 
 export default function Hero() {
   const { t } = useTranslation();
+  const nextEvent = getNextEvent(useLocalDate());
 
   return (
     <section className="relative py-20 sm:py-28 overflow-hidden">
@@ -22,18 +25,19 @@ export default function Hero() {
       {/* Content */}
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center">
-          <Link
-            href="/news-and-events/denver-mini-medopathies-meetup"
+          {nextEvent && <Link
+            href={nextEvent.detailLink}
+            lang={nextEvent.english ? "en" : undefined}
             className="group mb-8 inline-flex max-w-full items-center gap-3 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-left text-sm text-primary-foreground backdrop-blur-sm transition-colors hover:bg-white/20"
-            data-testid="link-top-denver-invitation"
+            data-testid="link-top-event-invitation"
           >
             <Sparkles className="h-4 w-4 shrink-0 text-[#bfe9d2]" aria-hidden="true" />
             <span className="min-w-0">
               <span className="font-semibold">{t('home.upcomingEventLabel')}:</span>{' '}
-               <span>{t('nav.eventsDenverMeetup')} · {t('denverMeetup.cardDate')}</span>
+               <span>{nextEvent.title ?? t(nextEvent.titleKey!)} · {nextEvent.dateLabel ?? t(nextEvent.dateLabelKey!)}</span>
             </span>
             <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </Link>
+          </Link>}
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-primary-foreground mb-6 min-h-[2.5em]" data-testid="text-hero-title">
             {t('hero.title')}
           </h1>

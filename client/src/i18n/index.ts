@@ -2,9 +2,10 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import en from './locales/en.json';
 import es from './locales/es.json';
+import fundraise from './locales/fundraise.json';
 
 const resources = {
-  en: { translation: en },
+  en: { translation: en, fundraise },
   es: { translation: es }
 };
 

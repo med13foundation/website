@@ -1,13 +1,19 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, MapPin, Users, FileText, Sparkles, Play, Video, ExternalLink, Star, BookOpen } from "lucide-react";
+import { Calendar, MapPin, Users, FileText, Play, ExternalLink, Star, BookOpen } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
+import { getUpcomingEvents, getPastEvents } from "@/config/events";
+import { useLocalDate } from "@/hooks/use-local-date";
+import DatedEventCard from "@/components/DatedEventCard";
 
 export default function EventsSection() {
   const { t } = useTranslation();
+  const today = useLocalDate();
+  const upcoming = getUpcomingEvents(today);
+  const past = getPastEvents(today);
 
   return (
     <section id="events" className="py-16 sm:py-24 bg-muted">
@@ -21,99 +27,18 @@ export default function EventsSection() {
           </p>
         </div>
 
-        <Card className="max-w-6xl mx-auto mb-8 overflow-hidden border-primary/30 bg-gradient-to-br from-primary/10 via-background to-secondary/10" data-testid="card-denver-mini-meetup">
-          <CardContent className="flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/15">
-                <Users className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <div className="mb-2 flex flex-wrap gap-2">
-                  <Badge variant="secondary">{t("denverMeetup.familyTag")}</Badge>
-                  <Badge variant="secondary">{t("denverMeetup.inPersonTag")}</Badge>
-                </div>
-                <CardTitle className="text-xl font-heading">{t("denverMeetup.title")}</CardTitle>
-                <CardDescription className="mt-2 flex items-center gap-2">
-                  <Calendar className="h-4 w-4" />
-                  <span>{t("denverMeetup.cardDate")}</span>
-                </CardDescription>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/80">{t("denverMeetup.cardBlurb")}</p>
-              </div>
-            </div>
-            <Button className="shrink-0" asChild data-testid="button-denver-meetup-details">
-              <Link href="/news-and-events/denver-mini-medopathies-meetup">{t("denverMeetup.details")}</Link>
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card className="max-w-6xl mx-auto mb-8 overflow-hidden border-secondary/50 bg-gradient-to-br from-secondary/15 via-background to-background" data-testid="card-hope-practice-event">
-          <CardContent className="flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary/25">
-                <Sparkles className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <div className="mb-2 flex flex-wrap gap-2">
-                  <Badge variant="secondary">{t("hopePractice.communityTag")}</Badge>
-                  <Badge variant="secondary">{t("hopePractice.pastEventTag")}</Badge>
-                </div>
-                <CardTitle className="text-xl font-heading">{t("hopePractice.title")}</CardTitle>
-                <CardDescription className="mt-2 flex items-center gap-2">
-                  <Calendar className="h-4 w-4" />
-                  <span>{t("hopePractice.cardDate")}</span>
-                </CardDescription>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/80">{t("hopePractice.cardBlurb")}</p>
-              </div>
-            </div>
-            <Button className="shrink-0" asChild data-testid="button-hope-practice-details">
-              <Link href="/news-and-events/hope-is-a-practice">{t("hopePractice.details")}</Link>
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card className="max-w-6xl mx-auto mb-8" data-testid="card-gala-event">
-          <CardHeader>
-            <CardTitle className="text-xl font-heading flex items-center gap-2 flex-wrap">
-              <Sparkles className="w-5 h-5 text-primary" />
-              {t('gala.eventCardTitle')}
-            </CardTitle>
-            <CardDescription className="flex items-center gap-2 mt-2">
-              <Calendar className="w-4 h-4" />
-              <span>{t('gala.eventCardDate')}</span>
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-start gap-2 text-sm mb-4">
-              <MapPin className="w-4 h-4 mt-0.5 text-muted-foreground" />
-              <span className="text-foreground">{t('gala.location')}, {t('gala.address')}</span>
-            </div>
-            <p className="text-sm text-foreground mb-6">{t('gala.eventCardDesc')}</p>
-            <Button asChild data-testid="button-gala-details">
-              <Link href="/gala">{t('gala.eventCardButton')}</Link>
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card className="max-w-6xl mx-auto mb-8 overflow-hidden border-primary/20 bg-primary text-primary-foreground" data-testid="card-symposium-event">
-          <CardContent className="flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10">
-                <Video className="h-5 w-5 text-[#bfe9d2]" />
-              </div>
-              <div>
-                <CardTitle className="text-xl font-heading text-primary-foreground">{t('symposium.title')}</CardTitle>
-                <CardDescription className="mt-2 flex items-center gap-2 text-primary-foreground/75">
-                  <Calendar className="h-4 w-4" />
-                  <span>{t('symposium.date')} · {t('symposium.format')}</span>
-                </CardDescription>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-primary-foreground/85">{t('symposium.eventCardDesc')}</p>
-              </div>
-            </div>
-            <Button variant="secondary" className="shrink-0" asChild data-testid="button-symposium-details">
-              <Link href="/symposium">{t('symposium.eventCardButton')}</Link>
-            </Button>
-          </CardContent>
-        </Card>
+        {upcoming.length > 0 && (
+          <section id="upcoming-events" className="mx-auto mb-10 max-w-6xl" aria-labelledby="upcoming-events-title">
+            <h2 id="upcoming-events-title" lang="en" className="mb-6 font-heading text-2xl font-bold text-primary">{t("fundraisingUpdates.upcoming", { lng: "en" })}</h2>
+            {upcoming.map((event) => <DatedEventCard key={event.id} event={event} />)}
+          </section>
+        )}
+        {past.length > 0 && (
+          <section id="past-events" className="mx-auto mb-10 max-w-6xl" aria-labelledby="past-events-title">
+            <h2 id="past-events-title" lang="en" className="mb-6 font-heading text-2xl font-bold text-primary">{t("fundraisingUpdates.past", { lng: "en" })}</h2>
+            {past.map((event) => <DatedEventCard key={event.id} event={event} past />)}
+          </section>
+        )}
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
           <Card data-testid="card-family-conference">

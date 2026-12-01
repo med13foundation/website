@@ -1,8 +1,9 @@
-import { FlaskConical, HandHeart, Users2 } from "lucide-react";
+import { FlaskConical, HandHeart, Users2, Megaphone } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { VOLUNTEER_FORM_URL } from "@/lib/links";
+import { giving } from "@/config/giving";
 
 const boardContactEmail = "mailto:research@med13.org?subject=Board%20interest";
 
@@ -10,6 +11,7 @@ const pathways = [
   { icon: FlaskConical, titleKey: "getInvolved.researchTitle", descKey: "getInvolved.researchDesc", actionKey: "getInvolved.joinCohortAction", testId: "research", href: "/get-involved#research-cohort", external: false },
   { icon: Users2, titleKey: "getInvolved.boardTitle", descKey: "getInvolved.boardDesc", actionKey: "home.boardInterestAction", testId: "board", href: boardContactEmail, external: false },
   { icon: HandHeart, titleKey: "getInvolved.volunteerTitle", descKey: "home.volunteerPreviewDesc", actionKey: "getInvolved.contactUs", testId: "volunteer", href: VOLUNTEER_FORM_URL, external: true },
+  { icon: Megaphone, titleKey: "fundraisingUpdates.title", descKey: "fundraisingUpdates.cardBody", actionKey: "fundraisingUpdates.action", testId: "fundraise", href: giving.paths.fundraise, external: false, english: true },
 ];
 
 export default function GetInvolvedPreview() {
@@ -27,25 +29,25 @@ export default function GetInvolvedPreview() {
           <p className="mt-4 text-lg text-muted-foreground">{t("home.getInvolvedSubtitle")}</p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           {pathways.map((pathway) => {
             const Icon = pathway.icon;
             return (
-              <Card key={pathway.testId} className="bg-card/95" data-testid={`card-preview-${pathway.testId}`}>
+              <Card key={pathway.testId} lang={pathway.english ? "en" : undefined} className="bg-card/95" data-testid={`card-preview-${pathway.testId}`}>
                 <CardHeader className="pb-3">
                   <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
                     <Icon className="h-6 w-6 text-primary" />
                   </div>
-                  <CardTitle className="font-heading text-xl">{t(pathway.titleKey)}</CardTitle>
+                  <CardTitle className="font-heading text-xl">{t(pathway.titleKey, pathway.english ? { lng: "en" } : {})}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription className={`${pathway.testId === "volunteer" ? "" : "line-clamp-3 "}text-sm leading-relaxed`}>{t(pathway.descKey)}</CardDescription>
+                  <CardDescription className={`${pathway.testId === "volunteer" || pathway.english ? "" : "line-clamp-3 "}text-sm leading-relaxed`}>{t(pathway.descKey, pathway.english ? { lng: "en" } : {})}</CardDescription>
                   <Button variant="outline" className="mt-5 w-full" asChild data-testid={`button-preview-${pathway.testId}`}>
                     <a
                       href={pathway.href}
                       {...(pathway.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
-                      {t(pathway.actionKey)}
+                      {t(pathway.actionKey, pathway.english ? { lng: "en" } : {})}
                     </a>
                   </Button>
                 </CardContent>

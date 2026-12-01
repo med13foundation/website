@@ -2,6 +2,7 @@
 - [Gala content alignment](gala-content-alignment.md) — Keep public Gala details synchronized with the approved outreach materials; never publish a registration CTA without its final destination.
 - [Classy embed lifecycle](classy-embed-lifecycle.md) — Treat the Classy mount node as disposable; keep persistent layout and test hooks on a stable wrapper.
 - [Travel giving](travel-giving.md) — Coordinate miles, points, and travel-designated cash before transfer; never imply a general donation is earmarked for travel.
+- [Fundraising approvals](fundraising-approvals.md) — Use a MED13-designated campaign, not the joint Denver event; preserve approved English guidelines and require fundraising-specific story consent.
 - [Video compatibility](video-compatibility.md) — Keep WebM and MP4 fallbacks; native captions alone do not hide subtitles already embedded in video frames.
 - [Denver virtual attendance](denver-virtual-attendance.md) — Follow the event organizer’s registration wording while avoiding claims of a dedicated virtual ticket.
 - [Denver agenda source](denver-agenda-source.md) — The organizer’s draft mixes public sessions with internal coordination; bios do not confirm every proposed talk.

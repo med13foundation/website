@@ -161,7 +161,7 @@ const routeDefinitions: RouteMetadataDefinition[] = [
   {
     path: "/get-involved",
     title: "Get Involved | MED13 Foundation",
-    description: "Four ways to make an impact in the MED13 community",
+    description: "Five ways to make an impact in the MED13 community",
     sitemap: true,
   },
   {
@@ -171,10 +171,16 @@ const routeDefinitions: RouteMetadataDefinition[] = [
     sitemap: true,
   },
   {
+    path: "/fundraise",
+    titleKey: "fundraisingUpdates.metaTitle",
+    descriptionKey: "fundraisingUpdates.metaDescription",
+    sitemap: true,
+  },
+  {
     path: "/ways-to-give",
     titleKey: "waysToGive.title",
     appendSiteName: true,
-    descriptionKey: "waysToGive.metaDescription",
+    descriptionKey: "givingExpansion.metaDescription",
     sitemap: true,
   },
   {

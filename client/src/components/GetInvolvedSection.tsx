@@ -1,10 +1,11 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { FlaskConical, Users2, HandHeart, Heart, Plane, ArrowRight } from "lucide-react";
+import { FlaskConical, Users2, HandHeart, Heart, Plane, ArrowRight, Megaphone } from "lucide-react";
 import communityBackground from "@assets/generated_images/Community_connection_collaboration_background_7ad860da.webp";
 import { useTranslation } from "react-i18next";
 import { VOLUNTEER_FORM_URL } from "@/lib/links";
 import { Link } from "wouter";
+import { giving } from "@/config/giving";
 
 export default function GetInvolvedSection({ donationHref = "#donate" }: { donationHref?: string }) {
   const { t } = useTranslation();
@@ -43,6 +44,15 @@ export default function GetInvolvedSection({ donationHref = "#donate" }: { donat
       actionKey: "getInvolved.makeDonation",
       testId: "donate",
       isDonation: true
+    },
+    {
+      icon: Megaphone,
+      titleKey: "fundraisingUpdates.title",
+      descKey: "fundraisingUpdates.cardBody",
+      actionKey: "fundraisingUpdates.action",
+      testId: "fundraise",
+      internalUrl: giving.paths.fundraise,
+      english: true,
     }
   ];
 
@@ -64,24 +74,24 @@ export default function GetInvolvedSection({ donationHref = "#donate" }: { donat
             {t('getInvolved.title')}
           </h2>
           <p className="text-lg text-muted-foreground">
-            {t('getInvolved.subtitle')}
+            <span lang="en">{t('getInvolved.subtitle', { lng: "en" })}</span>
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {pathways.map((pathway, index) => {
             const Icon = pathway.icon;
             return (
-              <Card key={index} id={pathway.testId === "research" ? "research-cohort" : undefined} className="flex flex-col bg-card/95 backdrop-blur-sm scroll-mt-24" data-testid={`card-${pathway.testId}`}>
+              <Card key={index} lang={pathway.english ? "en" : undefined} id={pathway.testId === "research" ? "research-cohort" : undefined} className="flex flex-col bg-card/95 backdrop-blur-sm scroll-mt-24" data-testid={`card-${pathway.testId}`}>
                 <CardHeader className="pb-4">
                   <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                     <Icon className="w-8 h-8 text-primary" />
                   </div>
-                  <CardTitle className="text-xl font-heading">{t(pathway.titleKey)}</CardTitle>
+                  <CardTitle className="text-xl font-heading">{t(pathway.titleKey, pathway.english ? { lng: "en" } : {})}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex-1 flex flex-col">
                   <CardDescription className="text-sm mb-6 flex-1">
-                    {t(pathway.descKey)}
+                    {t(pathway.descKey, pathway.english ? { lng: "en" } : {})}
                   </CardDescription>
                   {pathway.isDonation ? (
                     <Button 
@@ -90,11 +100,11 @@ export default function GetInvolvedSection({ donationHref = "#donate" }: { donat
                       asChild
                       data-testid={`button-${pathway.testId}`}
                     >
-                      <a href={donationHref}>{t(pathway.actionKey)}</a>
+                      <a href={donationHref} {...(donationHref.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{t(pathway.actionKey)}</a>
                     </Button>
                   ) : pathway.internalUrl ? (
                     <Button variant="default" className="w-full" asChild data-testid={`button-${pathway.testId}`}>
-                      <Link href={pathway.internalUrl}>{t(pathway.actionKey)}</Link>
+                      <Link href={pathway.internalUrl}>{t(pathway.actionKey, pathway.english ? { lng: "en" } : {})}</Link>
                     </Button>
                   ) : pathway.formUrl ? (
                     <Button

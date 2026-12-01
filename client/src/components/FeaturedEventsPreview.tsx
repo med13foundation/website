@@ -1,11 +1,13 @@
-import { Calendar, MapPin, Users } from "lucide-react";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { getNextEvent } from "@/config/events";
+import { useLocalDate } from "@/hooks/use-local-date";
+import DatedEventCard from "@/components/DatedEventCard";
 
 export default function FeaturedEventsPreview() {
   const { t } = useTranslation();
+  const nextEvent = getNextEvent(useLocalDate());
 
   return (
     <section id="events" className="bg-muted py-16 sm:py-20" data-testid="section-featured-events">
@@ -19,29 +21,7 @@ export default function FeaturedEventsPreview() {
         </div>
 
         <div className="mx-auto max-w-4xl">
-          <Card data-testid="card-featured-denver">
-            <CardHeader>
-              <CardTitle className="flex flex-wrap items-center gap-2 font-heading text-xl">
-                <Users className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-                {t("nav.eventsDenverMeetup")}
-              </CardTitle>
-              <CardDescription className="mt-2 flex items-center gap-2">
-                <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {t("denverMeetup.cardDate")}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="mb-4 flex items-start gap-2 text-sm">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                <span>{t("denverMeetup.venue")}, {t("denverMeetup.address")}</span>
-              </div>
-              <p className="text-sm leading-relaxed text-foreground">{t("denverMeetup.cardBlurb")}</p>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t("denverMeetup.virtualBody")}</p>
-              <Button className="mt-6" asChild data-testid="button-featured-denver">
-                <Link href="/news-and-events/denver-mini-medopathies-meetup">{t("denverMeetup.details")}</Link>
-              </Button>
-            </CardContent>
-          </Card>
+          {nextEvent && <DatedEventCard event={nextEvent} />}
         </div>
 
         <div className="mt-8 text-center">

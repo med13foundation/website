@@ -1,3 +1,4 @@
+import { giving } from "@/config/giving";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ChevronDown } from "lucide-react";
@@ -123,6 +124,15 @@ export default function Navigation() {
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link href="/for-families" data-testid="link-for-families">{t("forFamilies.label")}</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <a href={giving.donateUrl}>{t("nav.donate")}</a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href={giving.paths.fundraise} lang="en" data-testid="link-fundraise">{t("fundraisingUpdates.title", { lng: "en" })}</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href={giving.paths.waysToGive} lang="en" data-testid="link-ways-to-give">{t("fundraisingUpdates.waysLabel", { lng: "en" })}</Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -363,8 +373,14 @@ export default function Navigation() {
               asChild
               data-testid="button-mobile-donate"
             >
-              <a href="/#donate" onClick={() => setMobileMenuOpen(false)}>{t('nav.donate')}</a>
+              <a href={giving.donateUrl} onClick={() => setMobileMenuOpen(false)}>{t('nav.donate')}</a>
             </Button>
+            <Link href={giving.paths.fundraise} lang="en" className="block rounded-md px-3 py-2 text-base font-medium text-foreground hover-elevate" data-testid="link-mobile-fundraise" onClick={() => setMobileMenuOpen(false)}>
+              {t("fundraisingUpdates.title", { lng: "en" })}
+            </Link>
+            <Link href={giving.paths.waysToGive} lang="en" className="block rounded-md px-3 py-2 text-base font-medium text-foreground hover-elevate" data-testid="link-mobile-ways-to-give" onClick={() => setMobileMenuOpen(false)}>
+              {t("fundraisingUpdates.waysLabel", { lng: "en" })}
+            </Link>
           </div>
         </div>
       )}

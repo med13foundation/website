@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "wouter";
+import { giving } from "@/config/giving";
 
 export default function ClassyDonation() {
   const { t } = useTranslation();
@@ -24,6 +26,12 @@ export default function ClassyDonation() {
           </h2>
           <p className="text-lg text-muted-foreground">
             {t('donate.subtitle')}
+          </p>
+          <p lang="en" className="mt-4 text-sm text-muted-foreground">
+            {t("fundraisingUpdates.donatePrompt", { lng: "en" })}{" "}
+            <Link href={giving.paths.fundraise} className="font-semibold text-primary underline underline-offset-4">
+              {t("fundraisingUpdates.donateAction", { lng: "en" })}
+            </Link>
           </p>
         </div>
 

@@ -1,3 +1,4 @@
+import { giving } from "@/config/giving";
 import { Facebook, Linkedin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { VOLUNTEER_FORM_URL } from "@/lib/links";
@@ -78,7 +79,12 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="/ways-to-give" className="text-sm text-muted-foreground hover:text-foreground" data-testid="link-footer-ways-to-give">
+                <a href={giving.paths.fundraise} lang="en" className="text-sm text-muted-foreground hover:text-foreground" data-testid="link-footer-fundraise">
+                  {t("fundraisingUpdates.title", { lng: "en" })}
+                </a>
+              </li>
+              <li>
+                <a href={giving.paths.waysToGive} className="text-sm text-muted-foreground hover:text-foreground" data-testid="link-footer-ways-to-give">
                   {t('footer.otherWaysToGive')}
                 </a>
               </li>

@@ -17,6 +17,7 @@ import Impact from "@/pages/Impact";
 import GetInvolved from "@/pages/GetInvolved";
 import ForFamilies from "@/pages/ForFamilies";
 import WaysToGive from "@/pages/WaysToGive";
+import Fundraise from "@/pages/Fundraise";
 import HopeIsAPractice from "@/pages/HopeIsAPractice";
 import DenverMiniMeetup from "@/pages/DenverMiniMeetup";
 import NotFound from "@/pages/not-found";
@@ -42,6 +43,8 @@ function Router() {
       <Route path="/get-involved" component={GetInvolved}/>
       <Route path="/for-families" component={ForFamilies}/>
       <Route path="/ways-to-give" component={WaysToGive}/>
+      <Route path="/fundraise" component={Fundraise}/>
+      <Route path="/host-a-fundraiser"><Redirect to="/fundraise" /></Route>
       <Route component={NotFound} />
     </Switch>
   );
