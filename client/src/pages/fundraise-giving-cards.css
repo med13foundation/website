@@ -1,0 +1,227 @@
+/*
+ * Page-local card color assignments for Fundraise and Ways to Give.
+ * All decoration is absolutely positioned so existing card geometry is retained.
+ */
+.fundraise-page .mf-card,
+.ways-give-page .mf-card {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+}
+
+.fundraise-page .mf-card::before,
+.ways-give-page .mf-card::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+.fundraise-page .mf-card > *,
+.ways-give-page .mf-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.fundraise-page .mf-tone-teal,
+.ways-give-page .mf-tone-teal,
+.fundraise-page .mf-travel-teal,
+.ways-give-page .mf-travel-teal,
+.ways-give-page .mf-ways-give-online {
+  background-color: hsl(var(--primary) / 15%);
+}
+
+.fundraise-page .mf-tone-teal::before,
+.ways-give-page .mf-tone-teal::before,
+.fundraise-page .mf-travel-teal::before,
+.ways-give-page .mf-travel-teal::before,
+.ways-give-page .mf-ways-give-online::before {
+  background-color: hsl(var(--primary));
+}
+
+.fundraise-page .mf-tone-coral,
+.ways-give-page .mf-tone-coral,
+.ways-give-page .mf-travel-coral,
+.ways-give-page .mf-ways-fundraise {
+  background-color: hsl(var(--secondary) / 25%);
+}
+
+.fundraise-page .mf-tone-coral::before,
+.ways-give-page .mf-tone-coral::before,
+.ways-give-page .mf-travel-coral::before,
+.ways-give-page .mf-ways-fundraise::before {
+  background-color: hsl(var(--secondary));
+}
+
+.fundraise-page .mf-tone-cream,
+.ways-give-page .mf-tone-cream,
+.ways-give-page .mf-travel-cream,
+.ways-give-page .mf-ways-tribute {
+  background-color: hsl(var(--accent));
+}
+
+.fundraise-page .mf-tone-cream::before,
+.ways-give-page .mf-tone-cream::before,
+.ways-give-page .mf-travel-cream::before,
+.ways-give-page .mf-ways-tribute::before {
+  background-color: hsl(var(--warm-text));
+}
+
+.fundraise-page .mf-idea-card::before {
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  border-top-right-radius: 0;
+  border-bottom-left-radius: inherit;
+}
+
+.fundraise-page .mf-week-tile {
+  --mf-week-color: color-mix(in srgb, hsl(var(--secondary)) 0%, hsl(var(--primary)));
+  border-color: transparent;
+  background-color: color-mix(in srgb, var(--mf-week-color) 24%, white);
+}
+
+.fundraise-page .mf-week-tile::before {
+  background-color: var(--mf-week-color);
+}
+
+.fundraise-page .mf-week-tile:nth-child(2) {
+  --mf-week-color: color-mix(in srgb, hsl(var(--secondary)) 25%, hsl(var(--primary)));
+}
+
+.fundraise-page .mf-week-tile:nth-child(3) {
+  --mf-week-color: color-mix(in srgb, hsl(var(--secondary)) 50%, hsl(var(--primary)));
+}
+
+.fundraise-page .mf-week-tile:nth-child(4) {
+  --mf-week-color: color-mix(in srgb, hsl(var(--secondary)) 75%, hsl(var(--primary)));
+}
+
+.fundraise-page .mf-week-tile:nth-child(5) {
+  --mf-week-color: color-mix(in srgb, hsl(var(--secondary)) 100%, hsl(var(--primary)));
+}
+
+.fundraise-page .mf-guidelines-box {
+  position: relative;
+  isolation: isolate;
+}
+
+.fundraise-page .mf-guidelines-box::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary)));
+}
+
+.fundraise-page .mf-gradient-strip::before {
+  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary)));
+}
+
+.fundraise-page .mf-guidelines-box > * {
+  position: relative;
+  z-index: 1;
+}
+
+.fundraise-page .mf-guidelines-mark {
+  color: hsl(var(--warm-text));
+}
+
+.fundraise-page .mf-copy-button {
+  background-color: white;
+  border-color: currentColor;
+}
+
+.fundraise-page .mf-copy-teal {
+  border-color: hsl(var(--primary));
+}
+
+.fundraise-page .mf-copy-coral {
+  border-color: hsl(var(--secondary));
+}
+
+.fundraise-page .mf-copy-cream {
+  border-color: hsl(var(--warm-text));
+}
+
+.fundraise-page .mf-toolkit-icon {
+  background-color: var(--mf-icon-color);
+}
+
+.fundraise-page .mf-icon-teal {
+  --mf-icon-color: hsl(var(--primary));
+  color: hsl(var(--primary-text));
+}
+
+.fundraise-page .mf-icon-coral {
+  --mf-icon-color: hsl(var(--secondary));
+  color: hsl(var(--primary-text));
+}
+
+.fundraise-page .mf-icon-rust {
+  --mf-icon-color: hsl(var(--warm-text));
+  color: white;
+}
+
+.fundraise-page .mf-questions-box {
+  border-color: transparent;
+  background-color: white;
+  background-image: linear-gradient(110deg, hsl(var(--primary) / 22%), hsl(var(--secondary) / 45%));
+}
+
+.ways-give-page .mf-travel-teal::before {
+  background-color: hsl(var(--primary));
+}
+
+.ways-give-page .mf-travel-coral::before {
+  background-color: hsl(var(--secondary));
+}
+
+.ways-give-page .mf-travel-cream::before {
+  background-color: hsl(var(--warm-text));
+}
+
+.ways-give-page .mf-ways-employer-matching {
+  background-color: hsl(var(--primary) / 15%);
+}
+
+.ways-give-page .mf-ways-employer-matching::before {
+  background-color: hsl(var(--primary));
+}
+
+.ways-give-page .mf-ways-daf {
+  background-color: hsl(var(--secondary) / 25%);
+}
+
+.ways-give-page .mf-ways-daf::before {
+  background-color: hsl(var(--secondary));
+}
+
+.ways-give-page .mf-ways-checks {
+  background-color: hsl(var(--accent));
+}
+
+.ways-give-page .mf-ways-checks::before {
+  background-color: hsl(var(--warm-text));
+}
+
+.ways-give-page .mf-ways-stock {
+  background-color: hsl(var(--primary) / 15%);
+}
+
+.ways-give-page .mf-ways-stock::before {
+  background-color: hsl(var(--primary));
+}

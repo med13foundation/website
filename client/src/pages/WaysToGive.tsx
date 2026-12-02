@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CLASSY_DONATION_URL } from "@/lib/links";
 import { giving, giftCoordinationAction } from "@/config/giving";
+import "./fundraise-giving-cards.css";
 
 export default function WaysToGive() {
   const { t } = useTranslation();
@@ -55,7 +56,7 @@ export default function WaysToGive() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="ways-give-page min-h-screen bg-background">
       <Navigation />
       <main>
         <section className="relative overflow-hidden bg-[#e9f5f3] px-4 py-16 sm:py-24">
@@ -74,7 +75,7 @@ export default function WaysToGive() {
         <div lang="en" className="mx-auto grid max-w-6xl gap-5 px-4 pt-16 md:grid-cols-2 lg:grid-cols-3">
           {givingMethods.map((method) => (
             <section key={method.id} id={method.id} className="scroll-mt-24" data-testid={`giving-${method.id}`}>
-              <Card className="h-full">
+              <Card className={`mf-card mf-ways-${method.id} h-full`}>
                 <CardContent className="flex h-full flex-col p-6 sm:p-7">
                   <h2 className="font-heading text-xl font-bold text-primary">{method.title}</h2>
                   <p className="mt-3 flex-1 whitespace-pre-line text-sm leading-relaxed text-foreground/80">{method.body}</p>
@@ -99,8 +100,8 @@ export default function WaysToGive() {
             </div>
 
             <div className="mt-10 grid gap-5 md:grid-cols-3">
-              {methods.map(({ icon: Icon, title, body, detail }) => (
-                <Card key={title} className="h-full border-border">
+              {methods.map(({ icon: Icon, title, body, detail }, index) => (
+                <Card key={title} className={`mf-card mf-travel-${index === 0 ? "teal" : index === 1 ? "coral" : "cream"} h-full border-border`}>
                   <CardContent className="p-6 sm:p-7">
                     <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary/10 text-secondary">
                       <Icon className="h-6 w-6" aria-hidden="true" />
