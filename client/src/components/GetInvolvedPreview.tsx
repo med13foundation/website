@@ -41,7 +41,7 @@ export default function GetInvolvedPreview() {
                   <CardTitle className="font-heading text-xl">{t(pathway.titleKey, pathway.english ? { lng: "en" } : {})}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription className={`${pathway.testId === "volunteer" || pathway.english ? "" : "line-clamp-3 "}text-sm leading-relaxed`}>{t(pathway.descKey, pathway.english ? { lng: "en" } : {})}</CardDescription>
+                  <CardDescription className={`${pathway.testId === "volunteer" || pathway.english ? "" : "line-clamp-3 "}text-sm leading-relaxed`}>{t(pathway.testId === "fundraise" && !giving.givebutterMed13CampaignUrl ? "fundraisingUpdates.cardBodyWithoutCampaign" : pathway.descKey, pathway.english ? { lng: "en" } : {})}</CardDescription>
                   <Button variant="outline" className="mt-5 w-full" asChild data-testid={`button-preview-${pathway.testId}`}>
                     <a
                       href={pathway.href}

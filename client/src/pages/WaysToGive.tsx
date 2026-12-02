@@ -46,7 +46,7 @@ export default function WaysToGive() {
 
   const givingMethods = [
     { id: "give-online", title: en("onlineTitle"), body: en("onlineBody"), action: en("onlineAction"), href: giving.donateUrl, external: false },
-    { id: "fundraise", title: en("fundraiseTitle"), body: en("fundraiseBody"), action: en("fundraiseAction"), href: giving.paths.fundraise, external: false },
+    { id: "fundraise", title: en("fundraiseTitle"), body: en(giving.givebutterMed13CampaignUrl ? "fundraiseBody" : "fundraiseBodyWithoutCampaign"), action: en("fundraiseAction"), href: giving.paths.fundraise, external: false },
     { id: "tribute", title: en("tributeTitle"), body: en("tributeBody"), action: coordinationLabel("tributeAction"), ...coordination },
     ...(giving.employerMatchInstructions ? [{ id: "employer-matching", title: en("employerTitle"), body: giving.employerMatchInstructions, action: coordinationLabel("employerAction"), ...coordination }] : []),
     ...(giving.dafInstructions ? [{ id: "daf", title: en("dafTitle"), body: giving.dafInstructions, action: coordinationLabel("dafAction"), ...coordination }] : []),
@@ -66,7 +66,7 @@ export default function WaysToGive() {
             </Link>
             <p lang="en" className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-secondary">{en("eyebrow")}</p>
             <h1 className="max-w-4xl font-heading text-4xl font-bold leading-tight text-primary sm:text-6xl">{t("waysToGive.title")}</h1>
-            <p lang="en" className="mt-6 max-w-3xl text-lg leading-relaxed text-foreground/80 sm:text-xl">{en("hero")}</p>
+            <p lang="en" className="mt-6 max-w-3xl text-lg leading-relaxed text-foreground/80 sm:text-xl">{en(giving.employerMatchInstructions ? "hero" : "heroWithoutEmployer")}</p>
             <p lang="en" className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">{en("security")}</p>
           </div>
         </section>
@@ -134,7 +134,7 @@ export default function WaysToGive() {
           <div className="mx-auto max-w-6xl border-l-4 border-secondary pl-6 sm:pl-8">
             <h2 className="font-heading text-xl font-bold text-primary">{t("waysToGive.generalTitle")}</h2>
             <p className="mt-2 max-w-2xl text-muted-foreground">{t("waysToGive.generalBody")}</p>
-            <a href={CLASSY_DONATION_URL} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-4">
+            <a href={CLASSY_DONATION_URL} rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-4">
               {t("waysToGive.generalButton")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>

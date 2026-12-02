@@ -1,4 +1,5 @@
 import en from "@/i18n/locales/en.json";
+import { giving } from "@/config/giving";
 
 const copy = en.fundraisingUpdates.campaigns;
 
@@ -31,5 +32,9 @@ export const campaignDates = [
 ];
 
 export function getActiveCampaignDates(today = localDateKey()) {
-  return campaignDates.filter((campaign) => !campaign.endDate || campaign.endDate >= today);
+  return campaignDates
+    .filter((campaign) => !campaign.endDate || campaign.endDate >= today)
+    .map((campaign) => campaign.id === "year-end-2026" && !giving.givebutterMed13CampaignUrl
+      ? { ...campaign, body: copy.yearEndBodyWithoutCampaign }
+      : campaign);
 }

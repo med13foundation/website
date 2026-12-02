@@ -48,7 +48,7 @@ export default function GetInvolvedSection({ donationHref = "#donate" }: { donat
     {
       icon: Megaphone,
       titleKey: "fundraisingUpdates.title",
-      descKey: "fundraisingUpdates.cardBody",
+      descKey: giving.givebutterMed13CampaignUrl ? "fundraisingUpdates.cardBody" : "fundraisingUpdates.cardBodyWithoutCampaign",
       actionKey: "fundraisingUpdates.action",
       testId: "fundraise",
       internalUrl: giving.paths.fundraise,

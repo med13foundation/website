@@ -12,6 +12,9 @@ import { getNextEvent, getUpcomingEvents, getPastEvents } from "../client/src/co
 import Fundraise from "../client/src/pages/Fundraise";
 import WaysToGive from "../client/src/pages/WaysToGive";
 import GetInvolvedSection from "../client/src/components/GetInvolvedSection";
+import GetInvolvedPreview from "../client/src/components/GetInvolvedPreview";
+import fundraiserCopy from "../client/src/i18n/locales/fundraise.json";
+import enCopy from "../client/src/i18n/locales/en.json";
 import DatedEventCard from "../client/src/components/DatedEventCard";
 
 const render = (element: React.ReactNode) => renderToStaticMarkup(<Router ssrPath="/fundraise">{element}</Router>);
@@ -23,6 +26,52 @@ function check(name: string, run: () => void) {
 }
 const original = { ...giving };
 try {
+  check("campaign-dependent copy switches exactly, without changing the original copy", () => {
+    const fallback = {
+      heroWithoutCampaign: "Raise money for MED13 syndrome research with an event, a challenge, or a date that matters to your family. Gifts made through the links on this page go to the MED13 Foundation through our fiscal sponsor, Rare Village Foundation.",
+      idea1TitleWithoutCampaign: "Birthdays and milestones",
+      idea2BodyWithoutCampaign: "Set a distance or a daily challenge and ask people to sponsor you with a gift to the MED13 Foundation.",
+      guideline1BodyWithoutCampaign: "Use the donation form at med13.org. Do not collect donations through personal Venmo, Zelle, PayPal, Cash App or personal GoFundMe accounts. We cannot record or acknowledge gifts sent that way.",
+      guideline7BodyWithoutCampaign: "Share the donation link med13.org/#donate on Facebook and Instagram rather than starting a Facebook or Instagram fundraiser. We cannot confirm that gifts made through those tools reach the MED13 Foundation.",
+    };
+    const containsText = (html: string, text: string) => {
+      const escaped = renderToStaticMarkup(<span>{text}</span>).slice(6, -7);
+      assert(html.includes(escaped), text);
+    };
+    for (const campaign of ["", "https://givebutter.com/test-only"]) {
+      giving.givebutterMed13CampaignUrl = campaign;
+      const html = render(<Fundraise />);
+      for (const [key, text] of Object.entries(fallback)) {
+        assert.equal(fundraiserCopy[key as keyof typeof fundraiserCopy], text);
+        const current = fundraiserCopy[key.replace("WithoutCampaign", "") as keyof typeof fundraiserCopy];
+        containsText(html, campaign ? current : text);
+        assert(!html.includes(renderToStaticMarkup(<span>{campaign ? text : current}</span>).slice(6, -7)));
+      }
+      containsText(html, fundraiserCopy.idea1Body);
+      assert.equal(getActiveCampaignDates("2026-12-01")[0].body, campaign
+        ? enCopy.fundraisingUpdates.campaigns.yearEndBody
+        : "Tell us about your fundraiser now and share it before December 31.");
+      const cardBody = campaign ? enCopy.fundraisingUpdates.cardBody
+        : "Raise money with an event, a challenge, or a date that matters to your family. We'll help you set it up.";
+      containsText(render(<GetInvolvedSection />), cardBody);
+      containsText(render(<GetInvolvedPreview />), cardBody);
+      containsText(render(<WaysToGive />), campaign ? enCopy.givingExpansion.fundraiseBody
+        : "Raise money with an event, a challenge, or a date that matters to your family.");
+    }
+    Object.assign(giving, original);
+  });
+  check("Ways to Give hero depends on employer instructions and general donation stays in this tab", () => {
+    for (const instructions of ["", "Approved employer instructions"]) {
+      giving.employerMatchInstructions = instructions;
+      const html = render(<WaysToGive />);
+      assert(html.includes(instructions ? enCopy.givingExpansion.hero
+        : "Give online, start a fundraiser, or share miles and points for family travel."));
+      const link = html.match(/<a\b[^>]*>Make a general donation[\s\S]*?<\/a>/)?.[0];
+      assert(link, "general donation link exists");
+      assert(!link.includes('target="_blank"'));
+    }
+    Object.assign(giving, original);
+  });
   check("local calendar date uses local fields, not a UTC conversion", () => {
     assert.equal(localDateKey(new Date(2027, 1, 28, 23, 59)), "2027-02-28");
   });
@@ -75,7 +124,7 @@ try {
     const html = render(<Fundraise />);
     assert(html.includes("Email amy@med13.org"));
     assert(html.includes("Email us about your fundraiser"));
-    assert(!html.includes("Tell us about your fundraiser"));
+    assert(!html.includes(">Tell us about your fundraiser<"));
     assert(html.includes(giving.shareYourStoryFormUrl));
   });
   check("Givebutter section handles absent registration link", () => {
@@ -83,7 +132,7 @@ try {
     const html = render(<Fundraise />);
     assert(html.includes('id="start"'));
     assert(html.includes("Want help setting up your page or writing your story? Email amy@med13.org."));
-    assert(!html.includes("Tell us about your fundraiser"));
+    assert(!html.includes(">Tell us about your fundraiser<"));
     giving.fundraiserRegistrationFormUrl = original.fundraiserRegistrationFormUrl;
     const withForm = render(<Fundraise />);
     assert(withForm.includes("fundraiser form</a>"));

@@ -87,8 +87,8 @@ export default function Fundraise() {
   ];
 
   const ideas = [
-    { title: t("idea1Title"), body: t("idea1Body"), number: "01" },
-    { title: t("idea2Title"), body: t("idea2Body"), number: "02" },
+    { title: t(hasGivebutter ? "idea1Title" : "idea1TitleWithoutCampaign"), body: t("idea1Body"), number: "01" },
+    { title: t("idea2Title"), body: t(hasGivebutter ? "idea2Body" : "idea2BodyWithoutCampaign"), number: "02" },
     { title: t("idea3Title"), body: t("idea3Body"), number: "03" },
     { title: t("idea4Title"), body: t("idea4Body"), number: "04" },
   ];
@@ -110,7 +110,7 @@ export default function Fundraise() {
           <div className="relative mx-auto max-w-6xl">
             <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-secondary">{t("eyebrow")}</p>
             <h1 className="max-w-4xl font-heading text-4xl font-bold leading-tight text-primary sm:text-6xl">{t("title")}</h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-foreground/80 sm:text-xl">{t("hero")}</p>
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-foreground/80 sm:text-xl">{t(hasGivebutter ? "hero" : "heroWithoutCampaign")}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               {hasGivebutter && (
                 <Button asChild size="lg" className="min-h-12 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
@@ -301,7 +301,7 @@ export default function Fundraise() {
                       {t(title)}
                       <span className="font-mono text-lg text-secondary transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
                     </summary>
-                    <p className="max-w-3xl pt-4 text-sm leading-relaxed text-foreground/75">{t(body)}</p>
+                    <p className="max-w-3xl pt-4 text-sm leading-relaxed text-foreground/75">{t(!hasGivebutter && (index === 0 || index === 6) ? `${body}WithoutCampaign` : body)}</p>
                   </details>
                 );
               })}
