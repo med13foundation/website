@@ -1,6 +1,7 @@
 {
   "nav": {
     "med13Syndrome": "What is MED13 syndrome?",
+    "autoresearch": "MED13 Research Updates",
     "science": "Science",
     "logo": "MED13 Foundation",
     "about": "Who We Are",
@@ -33,6 +34,24 @@
     "intro": "MED13 syndrome is a rare genetic neurodevelopmental condition associated with changes in the MED13 gene. It can affect development, speech and language, learning, and other aspects of health. Features vary from person to person.",
     "populationNote": "The November 2026 update reports 200+ people diagnosed worldwide. Known diagnoses are not a measured prevalence estimate and substantially undercount the affected population.",
     "disclaimer": "Clinical features and frequency figures provide a general overview, not a prediction for any individual. Every person's experience can differ. This educational information does not replace advice from your clinician."
+  },
+  "autoresearchPage": {
+    "metaTitle": "MED13 Research Updates | MED13 Foundation",
+    "metaDescription": "See what published MED13 syndrome studies are teaching us, what remains open, and how the MED13 Foundation reviews the evidence.",
+    "eyebrow": "Science for families",
+    "title": "MED13 research updates",
+    "intro": "It can be hard to know what a MED13 study means for your family. We read and compare published studies to explain what researchers found and what they still need to learn.",
+    "lastReviewed": "Last reviewed",
+    "processTitle": "How we review the evidence",
+    "processBody": "An internal AI tool helps us find and compare published studies. People on our team check the original studies before we propose updates to public research resources like DisMech.",
+    "questionsTitle": "What we’ve learned",
+    "status": {
+      "observed": "Reported in people",
+      "lab": "Lab study",
+      "open": "Still open",
+      "notFound": "No evidence found in this search"
+    },
+    "dismechLink": "Explore the MED13 research summary on DisMech"
   },
   "sciencePage": {
     "overviewLink": "Science overview",

@@ -111,6 +111,12 @@ const routeDefinitions: RouteMetadataDefinition[] = [
     sitemap: true,
   },
   {
+    path: "/autoresearch",
+    titleKey: "autoresearchPage.metaTitle",
+    descriptionKey: "autoresearchPage.metaDescription",
+    sitemap: true,
+  },
+  {
     // Legacy URL: client redirects to /science
     path: "/what-is-med13-syndrome",
     titleKey: "sciencePage.metaTitle",

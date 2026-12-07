@@ -45,6 +45,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.redirect(301, "/fundraise");
   });
 
+  app.get("/autoresearhc", (_req, res) => {
+    res.redirect(301, "/autoresearch");
+  });
+
   app.get("/sitemap.xml", (_req, res) => {
     res.header("Content-Type", "application/xml");
     res.send(buildSitemapXml());

@@ -108,6 +108,9 @@ export default function Navigation() {
                     <a href={`/science#${id}`} data-testid={`link-science-${id}`}>{t(labelKey)}</a>
                   </DropdownMenuItem>
                 ))}
+                <DropdownMenuItem asChild>
+                  <Link href="/autoresearch" data-testid="link-autoresearch">{t("nav.autoresearch")}</Link>
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <DropdownMenu>
@@ -235,6 +238,9 @@ export default function Navigation() {
                     {t(labelKey)}
                   </a>
                 ))}
+                <Link href="/autoresearch" className="block rounded-md px-2 py-1.5 text-sm text-foreground hover-elevate" data-testid="link-mobile-autoresearch" onClick={() => setMobileMenuOpen(false)}>
+                  {t("nav.autoresearch")}
+                </Link>
               </div>
             </div>
             <div className="px-3 py-2" data-testid="mobile-about-menu">

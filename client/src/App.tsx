@@ -12,6 +12,7 @@ import Champions from "@/pages/Champions";
 import Symposium from "@/pages/Symposium";
 import WhoWeAre from "@/pages/WhoWeAre";
 import Science from "@/pages/Science";
+import Autoresearch from "@/pages/Autoresearch";
 import NewsAndEvents from "@/pages/NewsAndEvents";
 import Impact from "@/pages/Impact";
 import GetInvolved from "@/pages/GetInvolved";
@@ -34,6 +35,8 @@ function Router() {
       <Route path="/symposium" component={Symposium}/>
       <Route path="/who-we-are" component={WhoWeAre}/>
       <Route path="/science" component={Science}/>
+      <Route path="/autoresearch" component={Autoresearch}/>
+      <Route path="/autoresearhc"><Redirect to="/autoresearch" replace /></Route>
       <Route path="/what-is-med13-syndrome"><Redirect to="/science#what-is-med13-syndrome" /></Route>
       <Route path="/news-and-events" component={NewsAndEvents}/>
       <Route path="/news-and-events/hope-is-a-practice" component={HopeIsAPractice}/>
