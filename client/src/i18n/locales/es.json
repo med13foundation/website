@@ -36,6 +36,15 @@
     "disclaimer": "Las características clínicas y las cifras de frecuencia ofrecen un panorama general, no una predicción para una persona concreta. La experiencia de cada persona puede ser distinta. Esta información educativa no sustituye el consejo de su profesional clínico."
   },
   "sciencePage": {
+    "dismechLink": "MED13 en DisMech",
+    "dismechTitle": "Hacemos más fácil encontrar la investigación sobre MED13",
+    "dismechBody": "Lo que sabemos sobre el síndrome MED13 está repartido entre muchos artículos. DisMech es un recurso gratuito de Monarch Initiative que reúne esos hallazgos y los enlaza con los estudios originales.",
+    "dismechProcess": "En la Fundación MED13 usamos una herramienta interna de IA para encontrar estudios e identificar detalles que vale la pena revisar. Leemos los artículos originales antes de proponer cambios a la ficha de MED13.",
+    "dismechSupport": "Anthropic apoya nuestra investigación con créditos de Claude de su programa AI for Science. Colaboramos con Monarch Initiative y TISLab para mejorar cómo se documentan MED13 y otros trastornos relacionados en DisMech.",
+    "dismechResearchLink": "Ver las preguntas que hemos explorado (en inglés)",
+    "dismechEntryLink": "Abrir la ficha de MED13 en DisMech",
+    "dismechStoryLink": "Leer el artículo de Amy sobre la colaboración",
+    "dismechProgramLink": "Conocer el programa AI for Science de Anthropic",
     "overviewLink": "Panorama de la ciencia",
     "basicsLink": "¿Qué es el síndrome MED13?",
     "videoLink": "Video explicativo de MED13",

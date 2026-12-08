@@ -54,6 +54,15 @@
     "dismechLink": "Explore the MED13 research summary on DisMech"
   },
   "sciencePage": {
+    "dismechLink": "MED13 in DisMech",
+    "dismechTitle": "Making MED13 research easier to find",
+    "dismechBody": "What we know about MED13 syndrome is scattered across many papers. DisMech is a free resource from the Monarch Initiative that brings those findings together and links them to the original studies.",
+    "dismechProcess": "At the MED13 Foundation, we use an internal AI tool to find studies and flag details worth checking. We read the original papers ourselves before proposing updates to the MED13 entry.",
+    "dismechSupport": "Anthropic supports our research through Claude credits from its AI for Science program. We work with the Monarch Initiative and TISLab to improve how MED13 and related conditions are documented in DisMech.",
+    "dismechResearchLink": "See the questions we’ve explored",
+    "dismechEntryLink": "Open the MED13 entry in DisMech",
+    "dismechStoryLink": "Read Amy’s article about the collaboration",
+    "dismechProgramLink": "Explore Anthropic’s AI for Science program",
     "overviewLink": "Science overview",
     "basicsLink": "What is MED13 syndrome?",
     "videoLink": "MED13 explainer video",
