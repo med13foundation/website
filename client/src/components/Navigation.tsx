@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher";
 import logoUrl from "@assets/Med 13_1764216026949.png";
-import { scienceSections } from "@/content/science";
+import { scienceMenu } from "@/content/science";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -103,7 +103,7 @@ export default function Navigation() {
                 <DropdownMenuItem asChild>
                   <Link href="/science" data-testid="link-science">{t("sciencePage.overviewLink")}</Link>
                 </DropdownMenuItem>
-                {scienceSections.map(({ id, labelKey }) => (
+                {scienceMenu.map(({ id, labelKey }) => (
                   <DropdownMenuItem key={id} asChild>
                     <a href={`/science#${id}`} data-testid={`link-science-${id}`}>{t(labelKey)}</a>
                   </DropdownMenuItem>
@@ -230,7 +230,7 @@ export default function Navigation() {
                 <Link href="/science" className="block rounded-md px-2 py-1.5 text-sm text-foreground hover-elevate" data-testid="link-mobile-science" onClick={() => setMobileMenuOpen(false)}>
                   {t("sciencePage.overviewLink")}
                 </Link>
-                {scienceSections.map(({ id, labelKey }) => (
+                {scienceMenu.map(({ id, labelKey }) => (
                   <a key={id} href={`/science#${id}`} className="block rounded-md px-2 py-1.5 text-sm text-foreground hover-elevate" data-testid={`link-mobile-science-${id}`} onClick={() => setMobileMenuOpen(false)}>
                     {t(labelKey)}
                   </a>

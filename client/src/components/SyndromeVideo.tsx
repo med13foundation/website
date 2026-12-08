@@ -149,7 +149,7 @@ export default function SyndromeVideo() {
         </details>
         <div className="mt-6 text-center">
           <Button asChild data-testid="link-syndrome-video-facts">
-            <a href="/science#med13-facts">
+            <a href="/science/med13-syndrome#med13-facts">
               {t("home.syndromeVideoLearnMore")}
               <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
             </a>

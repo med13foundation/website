@@ -1,6 +1,7 @@
 {
   "nav": {
     "med13Syndrome": "¿Qué es el síndrome MED13?",
+    "autoresearch": "Avances en MED13 (en inglés)",
     "science": "Ciencia",
     "logo": "Fundación MED13",
     "about": "Quiénes Somos",
@@ -35,6 +36,45 @@
     "disclaimer": "Las características clínicas y las cifras de frecuencia ofrecen un panorama general, no una predicción para una persona concreta. La experiencia de cada persona puede ser distinta. Esta información educativa no sustituye el consejo de su profesional clínico."
   },
   "sciencePage": {
+    "backToScience": "Volver a los proyectos de investigación",
+    "basicsCardDescription": "Empieza con una explicación sencilla, datos clave y videos sobre el síndrome MED13.",
+    "basicsMetaTitle": "¿Qué es el síndrome MED13? | Fundación MED13",
+    "basicsMetaDescription": "Una introducción sencilla al síndrome MED13, con datos clave y videos para las familias.",
+    "historyMetaTitle": "Estudio de Historia Natural de MED13 | Fundación MED13",
+    "historyMetaDescription": "Consulta los resultados, el póster y cómo participar en el Estudio de Historia Natural de la Fundación MED13.",
+    "hubTitle": "Ciencia e investigación sobre MED13",
+    "hubIntro": "Explora los proyectos de la Fundación MED13 o empieza con una introducción al síndrome MED13.",
+    "learnLink": "Conoce el síndrome MED13",
+    "projectsTitle": "Proyectos de investigación",
+    "projectsIntro": "Conoce qué busca cada proyecto y dónde consultar sus avances.",
+    "projects": {
+      "dismech": {
+        "status": "Avances disponibles",
+        "title": "DisMech",
+        "description": "Revisamos estudios publicados para que las familias y los investigadores encuentren más fácilmente los hallazgos sobre MED13.",
+        "link": "Leer los avances de DisMech (en inglés)"
+      },
+      "history": {
+        "status": "Resultados disponibles",
+        "title": "Estudio de Historia Natural",
+        "description": "El estudio hace seguimiento a personas con MED13 para entender cómo la condición afecta sus vidas con el paso del tiempo.",
+        "link": "Ver los resultados y el póster del estudio"
+      },
+      "cellWorks": {
+        "status": "Próximamente: avances del proyecto",
+        "title": "Cell Works",
+        "description": "Este proyecto estudiará en el laboratorio cómo los cambios en MED13 afectan a las células."
+      }
+    },
+    "dismechLink": "MED13 en DisMech",
+    "dismechTitle": "Hacemos más fácil encontrar la investigación sobre MED13",
+    "dismechBody": "Lo que sabemos sobre el síndrome MED13 está repartido entre muchos artículos. DisMech es un recurso gratuito de Monarch Initiative que reúne esos hallazgos y los enlaza con los estudios originales.",
+    "dismechProcess": "En la Fundación MED13 usamos una herramienta interna de IA para encontrar estudios e identificar detalles que vale la pena revisar. Leemos los artículos originales antes de proponer cambios a la ficha de MED13.",
+    "dismechSupport": "Anthropic apoya nuestra investigación con créditos de Claude de su programa AI for Science. Colaboramos con Monarch Initiative y TISLab para mejorar cómo se documentan MED13 y otros trastornos relacionados en DisMech.",
+    "dismechResearchLink": "Ver las preguntas que hemos explorado (en inglés)",
+    "dismechEntryLink": "Abrir la ficha de MED13 en DisMech",
+    "dismechStoryLink": "Leer el artículo de Amy sobre la colaboración",
+    "dismechProgramLink": "Conocer el programa AI for Science de Anthropic",
     "overviewLink": "Panorama de la ciencia",
     "basicsLink": "¿Qué es el síndrome MED13?",
     "videoLink": "Video explicativo de MED13",

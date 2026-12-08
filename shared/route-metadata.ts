@@ -9,6 +9,10 @@ import en from "../client/src/i18n/locales/en.json";
 
 export const SITE_URL = "https://med13.org";
 export const SITE_NAME = "MED13 Foundation";
+export const MED13_BASICS_PATH = "/science/med13-syndrome";
+export const NATURAL_HISTORY_PATH = "/science/natural-history-study";
+export const RESEARCH_UPDATES_PATH = "/science/dismech-research-updates";
+export const LEGACY_RESEARCH_PATHS = ["/science/research-updates", "/autoresearch", "/autoresearhc"] as const;
 
 /** 1200×630 share image: full foundation logo on white, rendered from the foundation's logo SVG. */
 export const DEFAULT_OG_IMAGE_PATH = "/images/og-med13.png";
@@ -111,7 +115,25 @@ const routeDefinitions: RouteMetadataDefinition[] = [
     sitemap: true,
   },
   {
-    // Legacy URL: client redirects to /science
+    path: RESEARCH_UPDATES_PATH,
+    titleKey: "autoresearchPage.metaTitle",
+    descriptionKey: "autoresearchPage.metaDescription",
+    sitemap: true,
+  },
+  {
+    path: MED13_BASICS_PATH,
+    titleKey: "sciencePage.basicsMetaTitle",
+    descriptionKey: "sciencePage.basicsMetaDescription",
+    sitemap: true,
+  },
+  {
+    path: NATURAL_HISTORY_PATH,
+    titleKey: "sciencePage.historyMetaTitle",
+    descriptionKey: "sciencePage.historyMetaDescription",
+    sitemap: true,
+  },
+  {
+    // Legacy URL: redirects to the MED13 syndrome guide.
     path: "/what-is-med13-syndrome",
     titleKey: "sciencePage.metaTitle",
     descriptionKey: "sciencePage.metaDescription",

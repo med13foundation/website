@@ -1,6 +1,7 @@
 {
   "nav": {
     "med13Syndrome": "What is MED13 syndrome?",
+    "autoresearch": "MED13 Research Updates",
     "science": "Science",
     "logo": "MED13 Foundation",
     "about": "Who We Are",
@@ -34,7 +35,64 @@
     "populationNote": "The November 2026 update reports 200+ people diagnosed worldwide. Known diagnoses are not a measured prevalence estimate and substantially undercount the affected population.",
     "disclaimer": "Clinical features and frequency figures provide a general overview, not a prediction for any individual. Every person's experience can differ. This educational information does not replace advice from your clinician."
   },
+  "autoresearchPage": {
+    "metaTitle": "MED13 Research Updates | MED13 Foundation",
+    "metaDescription": "See what published MED13 syndrome studies are teaching us, what remains open, and how the MED13 Foundation reviews the evidence.",
+    "eyebrow": "Science for families",
+    "title": "MED13 Research Updates",
+    "intro": "It can be hard to know what a MED13 study means for your family. We read and compare published studies to explain what researchers found and what they still need to learn.",
+    "lastReviewed": "Last reviewed",
+    "processTitle": "How we review the evidence",
+    "processBody": "An internal AI tool helps us find and compare published studies. People on our team check the original studies before we propose updates to public research resources like DisMech.",
+    "questionsTitle": "What we’ve learned",
+    "status": {
+      "observed": "Reported in people",
+      "lab": "Lab study",
+      "open": "Still open",
+      "notFound": "No evidence found in this search"
+    },
+    "dismechLink": "Explore the MED13 research summary on DisMech"
+  },
   "sciencePage": {
+    "backToScience": "Back to research projects",
+    "basicsCardDescription": "Start with a plain-language explanation, key facts, and videos about MED13 syndrome.",
+    "basicsMetaTitle": "What Is MED13 Syndrome? | MED13 Foundation",
+    "basicsMetaDescription": "A plain-language introduction to MED13 syndrome, with key facts and videos for families.",
+    "historyMetaTitle": "MED13 Natural History Study | MED13 Foundation",
+    "historyMetaDescription": "See the study findings, poster, and ways to participate in MED13 Foundation’s Natural History Study.",
+    "hubTitle": "MED13 science and research",
+    "hubIntro": "Explore what the MED13 Foundation is working on, or start with an introduction to MED13 syndrome.",
+    "learnLink": "Learn about MED13",
+    "projectsTitle": "Research projects",
+    "projectsIntro": "Find out what each project is trying to learn and where to find its updates.",
+    "projects": {
+      "dismech": {
+        "status": "Updates available",
+        "title": "DisMech",
+        "description": "We review published studies and make MED13 findings easier for families and researchers to find.",
+        "link": "Read the DisMech research updates"
+      },
+      "history": {
+        "status": "Study findings available",
+        "title": "Natural History Study",
+        "description": "The study follows people with MED13 over time to better understand how the condition affects their lives.",
+        "link": "Read the study findings and poster"
+      },
+      "cellWorks": {
+        "status": "Project updates to come",
+        "title": "Cell Works",
+        "description": "This project will study how changes in MED13 affect cells in the lab."
+      }
+    },
+    "dismechLink": "MED13 in DisMech",
+    "dismechTitle": "Making MED13 research easier to find",
+    "dismechBody": "What we know about MED13 syndrome is scattered across many papers. DisMech is a free resource from the Monarch Initiative that brings those findings together and links them to the original studies.",
+    "dismechProcess": "At the MED13 Foundation, we use an internal AI tool to find studies and flag details worth checking. We read the original papers ourselves before proposing updates to the MED13 entry.",
+    "dismechSupport": "Anthropic supports our research through Claude credits from its AI for Science program. We work with the Monarch Initiative and TISLab to improve how MED13 and related conditions are documented in DisMech.",
+    "dismechResearchLink": "See the questions we’ve explored",
+    "dismechEntryLink": "Open the MED13 entry in DisMech",
+    "dismechStoryLink": "Read Amy’s article about the collaboration",
+    "dismechProgramLink": "Explore Anthropic’s AI for Science program",
     "overviewLink": "Science overview",
     "basicsLink": "What is MED13 syndrome?",
     "videoLink": "MED13 explainer video",
