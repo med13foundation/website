@@ -11,8 +11,8 @@ export const SITE_URL = "https://med13.org";
 export const SITE_NAME = "MED13 Foundation";
 export const MED13_BASICS_PATH = "/science/med13-syndrome";
 export const NATURAL_HISTORY_PATH = "/science/natural-history-study";
-export const RESEARCH_UPDATES_PATH = "/science/research-updates";
-export const LEGACY_RESEARCH_PATHS = ["/autoresearch", "/autoresearhc"] as const;
+export const RESEARCH_UPDATES_PATH = "/science/dismech-research-updates";
+export const LEGACY_RESEARCH_PATHS = ["/science/research-updates", "/autoresearch", "/autoresearhc"] as const;
 
 /** 1200×630 share image: full foundation logo on white, rendered from the foundation's logo SVG. */
 export const DEFAULT_OG_IMAGE_PATH = "/images/og-med13.png";
