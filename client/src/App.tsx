@@ -1,5 +1,5 @@
 import { Switch, Route, Redirect } from "wouter";
-import { LEGACY_RESEARCH_PATHS, RESEARCH_UPDATES_PATH } from "@shared/route-metadata";
+import { LEGACY_RESEARCH_PATHS, MED13_BASICS_PATH, NATURAL_HISTORY_PATH, RESEARCH_UPDATES_PATH } from "@shared/route-metadata";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -13,6 +13,7 @@ import Champions from "@/pages/Champions";
 import Symposium from "@/pages/Symposium";
 import WhoWeAre from "@/pages/WhoWeAre";
 import Science from "@/pages/Science";
+import { Med13Basics, NaturalHistoryStudy } from "@/pages/ScienceDetails";
 import Autoresearch from "@/pages/Autoresearch";
 import NewsAndEvents from "@/pages/NewsAndEvents";
 import Impact from "@/pages/Impact";
@@ -36,13 +37,15 @@ function Router() {
       <Route path="/symposium" component={Symposium}/>
       <Route path="/who-we-are" component={WhoWeAre}/>
       <Route path="/science" component={Science}/>
+      <Route path={MED13_BASICS_PATH} component={Med13Basics}/>
+      <Route path={NATURAL_HISTORY_PATH} component={NaturalHistoryStudy}/>
       <Route path={RESEARCH_UPDATES_PATH} component={Autoresearch}/>
       {LEGACY_RESEARCH_PATHS.map((path) => (
         <Route key={path} path={path}>
           <Redirect to={RESEARCH_UPDATES_PATH + window.location.search + window.location.hash} replace />
         </Route>
       ))}
-      <Route path="/what-is-med13-syndrome"><Redirect to="/science#what-is-med13-syndrome" /></Route>
+      <Route path="/what-is-med13-syndrome"><Redirect to={MED13_BASICS_PATH} replace /></Route>
       <Route path="/news-and-events" component={NewsAndEvents}/>
       <Route path="/news-and-events/hope-is-a-practice" component={HopeIsAPractice}/>
       <Route path="/news-and-events/denver-mini-medopathies-meetup" component={DenverMiniMeetup}/>

@@ -1,18 +1,19 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Redirect } from "wouter";
 import { useTranslation } from "react-i18next";
 import { ArrowDown, ArrowRight, BookOpen, Microscope } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import QuickFacts from "@/components/QuickFacts";
-import SyndromeVideo from "@/components/SyndromeVideo";
-import SymposiumPlaylist from "@/components/SymposiumPlaylist";
-import StudyFindings from "@/components/StudyFindings";
-import DisMechContext from "@/components/DisMechContext";
-import { scienceLearningLinks, scienceMenu } from "@/content/science";
-import { RESEARCH_UPDATES_PATH } from "@shared/route-metadata";
+import { scienceMenu } from "@/content/science";
+import { MED13_BASICS_PATH, NATURAL_HISTORY_PATH, RESEARCH_UPDATES_PATH } from "@shared/route-metadata";
 
 export default function Science() {
   const { t } = useTranslation();
+  const [hash, setHash] = useState(() => window.location.hash);
+  const legacy = hash === "#dismech" ? RESEARCH_UPDATES_PATH
+    : hash === "#study-findings" ? NATURAL_HISTORY_PATH + hash
+    : ["#what-is-med13-syndrome", "#med13-facts", "#med13-explainer-video", "#symposium-recordings"].includes(hash)
+      ? MED13_BASICS_PATH + hash : null;
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -23,7 +24,8 @@ export default function Science() {
     if (description) description.content = t("sciencePage.metaDescription");
 
     const scrollToHash = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
+      setHash(window.location.hash);
+      const id = window.location.hash.slice(1);
       if (!id) return;
       window.requestAnimationFrame(() => {
         document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -39,6 +41,8 @@ export default function Science() {
       window.removeEventListener("hashchange", scrollToHash);
     };
   }, [t]);
+
+  if (legacy) return <Redirect to={legacy} replace />;
 
   return (
     <div className="min-h-[100dvh] bg-background text-foreground">
@@ -90,7 +94,7 @@ export default function Science() {
             <ul className="mt-7 grid gap-4 md:grid-cols-3">
               {[
                 { key: "dismech", href: RESEARCH_UPDATES_PATH },
-                { key: "history", href: "#study-findings" },
+                { key: "history", href: NATURAL_HISTORY_PATH },
                 { key: "cellWorks", href: null },
               ].map(({ key, href }) => (
                 <li key={key} className="flex flex-col rounded-2xl border border-primary/20 bg-background p-5 sm:p-6">
@@ -108,44 +112,17 @@ export default function Science() {
           </div>
         </section>
 
-        <DisMechContext />
-
-        <StudyFindings />
-
-        <section id="what-is-med13-syndrome" aria-labelledby="med13-basics-title" className="scroll-mt-24 px-4 py-12 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
-            <h2 id="med13-basics-title" className="font-heading text-3xl font-bold text-primary sm:text-4xl">{t("home.syndromeVideoTitle")}</h2>
-            <p className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground/80">{t("syndromePage.intro")}</p>
-            <nav aria-label={t("sciencePage.learnLink")} className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-              {scienceLearningLinks.map(({ id, labelKey }) => (
-                <a key={id} href={`#${id}`} className="rounded-sm py-1 text-sm font-semibold text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{t(labelKey)}</a>
-              ))}
-            </nav>
+        <section id="learn-about-med13" className="scroll-mt-24 px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="med13-card-title">
+          <div className="mx-auto flex max-w-7xl flex-col items-start gap-5 rounded-2xl border border-primary/20 bg-[#f2f8f6] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div>
+              <h2 id="med13-card-title" className="font-heading text-2xl font-bold text-primary">{t("home.syndromeVideoTitle")}</h2>
+              <p className="mt-2 max-w-xl leading-relaxed text-foreground/80">{t("sciencePage.basicsCardDescription")}</p>
+            </div>
+            <a href={MED13_BASICS_PATH} className="inline-flex shrink-0 items-center gap-2 rounded-sm text-sm font-semibold text-primary underline underline-offset-4">
+              {t("sciencePage.learnLink")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
         </section>
-
-        <div id="med13-facts" className="scroll-mt-24">
-          <QuickFacts />
-        </div>
-
-        <aside className="px-4 pb-14 sm:px-6 sm:pb-20 lg:px-8">
-          <div className="mx-auto max-w-4xl rounded-2xl border border-[#c7ded9] bg-[#f2f8f6] px-6 py-6 sm:px-8 sm:py-7">
-            <p className="mb-4 text-sm leading-relaxed text-foreground/75 sm:text-base">
-              {t("syndromePage.populationNote")}
-            </p>
-            <p className="border-l-2 border-[#bd7968] pl-4 text-sm leading-relaxed text-foreground/75 sm:text-base">
-              {t("syndromePage.disclaimer")}
-            </p>
-          </div>
-        </aside>
-
-        <div id="med13-explainer-video" className="scroll-mt-24 border-y border-[#dce9e6] bg-[#fbf8f1]">
-          <SyndromeVideo />
-        </div>
-
-        <div className="border-t border-[#dce9e6]">
-          <SymposiumPlaylist />
-        </div>
       </main>
       <Footer />
     </div>

@@ -147,7 +147,7 @@ export default function Impact() {
                   <summary aria-label={`${t("impact.metricDetails")}: ${t(`impact.metricLabels.${id}`)}`} className="w-fit cursor-pointer rounded text-sm font-semibold text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{t("impact.metricDetails")}</summary>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{note}<ImpactCitation numbers={metricSources[id]} /></p>
                   {(id === "families" || id === "biobank" || id === "surveys" || id === "systems") && (
-                    <a href="/science#study-findings" className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-4">{t("sciencePage.findingsLink")}</a>
+                    <a href="/science/natural-history-study#study-findings" className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-4">{t("sciencePage.findingsLink")}</a>
                   )}
                   {id === "cells" && (
                     <div className="mt-4 rounded-lg bg-primary/5 p-3 text-sm leading-relaxed">

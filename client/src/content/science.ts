@@ -1,7 +1,7 @@
 // Keep global navigation short; study details stay on the Science page.
 export const scienceMenu = [
   { id: "research-projects", labelKey: "sciencePage.projectsTitle" },
-  { id: "what-is-med13-syndrome", labelKey: "sciencePage.learnLink" },
+  { id: "learn-about-med13", labelKey: "sciencePage.learnLink" },
 ] as const;
 
 export const scienceLearningLinks = [

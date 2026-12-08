@@ -9,6 +9,8 @@ import en from "../client/src/i18n/locales/en.json";
 
 export const SITE_URL = "https://med13.org";
 export const SITE_NAME = "MED13 Foundation";
+export const MED13_BASICS_PATH = "/science/med13-syndrome";
+export const NATURAL_HISTORY_PATH = "/science/natural-history-study";
 export const RESEARCH_UPDATES_PATH = "/science/research-updates";
 export const LEGACY_RESEARCH_PATHS = ["/autoresearch", "/autoresearhc"] as const;
 
@@ -119,7 +121,19 @@ const routeDefinitions: RouteMetadataDefinition[] = [
     sitemap: true,
   },
   {
-    // Legacy URL: client redirects to /science
+    path: MED13_BASICS_PATH,
+    titleKey: "sciencePage.basicsMetaTitle",
+    descriptionKey: "sciencePage.basicsMetaDescription",
+    sitemap: true,
+  },
+  {
+    path: NATURAL_HISTORY_PATH,
+    titleKey: "sciencePage.historyMetaTitle",
+    descriptionKey: "sciencePage.historyMetaDescription",
+    sitemap: true,
+  },
+  {
+    // Legacy URL: redirects to the MED13 syndrome guide.
     path: "/what-is-med13-syndrome",
     titleKey: "sciencePage.metaTitle",
     descriptionKey: "sciencePage.metaDescription",
