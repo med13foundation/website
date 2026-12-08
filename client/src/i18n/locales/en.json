@@ -54,6 +54,30 @@
     "dismechLink": "Explore the MED13 research summary on DisMech"
   },
   "sciencePage": {
+    "hubTitle": "MED13 science and research",
+    "hubIntro": "Explore what the MED13 Foundation is working on, or start with an introduction to MED13 syndrome.",
+    "learnLink": "Learn about MED13",
+    "projectsTitle": "Research projects",
+    "projectsIntro": "Find out what each project is trying to learn and where to find its updates.",
+    "projects": {
+      "dismech": {
+        "status": "Updates available",
+        "title": "DisMech",
+        "description": "We review published studies and make MED13 findings easier for families and researchers to find.",
+        "link": "Read the DisMech research updates"
+      },
+      "history": {
+        "status": "Study findings available",
+        "title": "Natural History Study",
+        "description": "The study follows people with MED13 over time to better understand how the condition affects their lives.",
+        "link": "Read the study findings and poster"
+      },
+      "cellWorks": {
+        "status": "Project updates to come",
+        "title": "Cell Works",
+        "description": "This project will study how changes in MED13 affect cells in the lab."
+      }
+    },
     "dismechLink": "MED13 in DisMech",
     "dismechTitle": "Making MED13 research easier to find",
     "dismechBody": "What we know about MED13 syndrome is scattered across many papers. DisMech is a free resource from the Monarch Initiative that brings those findings together and links them to the original studies.",

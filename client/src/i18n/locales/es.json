@@ -36,6 +36,30 @@
     "disclaimer": "Las características clínicas y las cifras de frecuencia ofrecen un panorama general, no una predicción para una persona concreta. La experiencia de cada persona puede ser distinta. Esta información educativa no sustituye el consejo de su profesional clínico."
   },
   "sciencePage": {
+    "hubTitle": "Ciencia e investigación sobre MED13",
+    "hubIntro": "Explora los proyectos de la Fundación MED13 o empieza con una introducción al síndrome MED13.",
+    "learnLink": "Conoce el síndrome MED13",
+    "projectsTitle": "Proyectos de investigación",
+    "projectsIntro": "Conoce qué busca cada proyecto y dónde consultar sus avances.",
+    "projects": {
+      "dismech": {
+        "status": "Avances disponibles",
+        "title": "DisMech",
+        "description": "Revisamos estudios publicados para que las familias y los investigadores encuentren más fácilmente los hallazgos sobre MED13.",
+        "link": "Leer los avances de DisMech (en inglés)"
+      },
+      "history": {
+        "status": "Resultados disponibles",
+        "title": "Estudio de Historia Natural",
+        "description": "El estudio hace seguimiento a personas con MED13 para entender cómo la condición afecta sus vidas con el paso del tiempo.",
+        "link": "Ver los resultados y el póster del estudio"
+      },
+      "cellWorks": {
+        "status": "Próximamente: avances del proyecto",
+        "title": "Cell Works",
+        "description": "Este proyecto estudiará en el laboratorio cómo los cambios en MED13 afectan a las células."
+      }
+    },
     "dismechLink": "MED13 en DisMech",
     "dismechTitle": "Hacemos más fácil encontrar la investigación sobre MED13",
     "dismechBody": "Lo que sabemos sobre el síndrome MED13 está repartido entre muchos artículos. DisMech es un recurso gratuito de Monarch Initiative que reúne esos hallazgos y los enlaza con los estudios originales.",
