@@ -1,10 +1,11 @@
 import { useEffect } from "react";
-import { BookOpen, ExternalLink, Microscope } from "lucide-react";
+import { BookOpen, Microscope } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { absoluteUrl, RESEARCH_UPDATES_PATH } from "@shared/route-metadata";
+import DisMechContext from "@/components/DisMechContext";
 import Footer from "@/components/Footer";
 import Navigation from "@/components/Navigation";
-import { autoresearchQuestions, autoresearchReviewedOn, med13DisMechUrl } from "@/content/autoresearch";
+import { autoresearchQuestions, autoresearchReviewedOn } from "@/content/autoresearch";
 
 const statusStyles = {
   observed: "bg-primary/10 text-primary",
@@ -48,7 +49,7 @@ export default function Autoresearch() {
           aria-labelledby="autoresearch-title"
           className="border-b border-[#dce9e6] bg-[#e9f5f3] px-4 py-10 sm:px-6 sm:py-16 lg:px-8"
         >
-          <div className="mx-auto grid max-w-5xl gap-7 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-12">
+          <div className="mx-auto max-w-5xl">
             <div>
               <p className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-primary">
                 <Microscope className="h-4 w-4" aria-hidden="true" />
@@ -62,12 +63,10 @@ export default function Autoresearch() {
                 {t("lastReviewed")} <time dateTime={autoresearchReviewedOn}>{reviewedDate}</time>
               </p>
             </div>
-            <div className="rounded-2xl border border-primary/15 bg-background/80 p-5 sm:p-6">
-              <h2 className="font-heading text-lg font-bold text-primary">{t("processTitle")}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-foreground/85 sm:text-base">{t("processBody")}</p>
-            </div>
           </div>
         </section>
+
+        <DisMechContext id="research-context" showResearchLink={false} language="en" />
 
         <section aria-labelledby="autoresearch-questions" className="px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
           <div className="mx-auto max-w-5xl">
@@ -99,13 +98,6 @@ export default function Autoresearch() {
                 </li>
               ))}
             </ul>
-            <a
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-current"
-              href={med13DisMechUrl}
-            >
-              {t("dismechLink")}
-              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </a>
           </div>
         </section>
       </main>
