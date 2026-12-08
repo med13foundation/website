@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { BookOpen, ExternalLink, Microscope } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { absoluteUrl } from "@shared/route-metadata";
+import { absoluteUrl, RESEARCH_UPDATES_PATH } from "@shared/route-metadata";
 import Footer from "@/components/Footer";
 import Navigation from "@/components/Navigation";
 import { autoresearchQuestions, autoresearchReviewedOn, med13DisMechUrl } from "@/content/autoresearch";
@@ -30,7 +30,7 @@ export default function Autoresearch() {
 
     document.title = t("metaTitle");
     if (description) description.content = t("metaDescription");
-    if (canonical) canonical.href = absoluteUrl("/autoresearch");
+    if (canonical) canonical.href = absoluteUrl(RESEARCH_UPDATES_PATH);
     window.scrollTo({ top: 0, behavior: "instant" });
 
     return () => {

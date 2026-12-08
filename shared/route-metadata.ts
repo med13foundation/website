@@ -9,6 +9,8 @@ import en from "../client/src/i18n/locales/en.json";
 
 export const SITE_URL = "https://med13.org";
 export const SITE_NAME = "MED13 Foundation";
+export const RESEARCH_UPDATES_PATH = "/science/research-updates";
+export const LEGACY_RESEARCH_PATHS = ["/autoresearch", "/autoresearhc"] as const;
 
 /** 1200×630 share image: full foundation logo on white, rendered from the foundation's logo SVG. */
 export const DEFAULT_OG_IMAGE_PATH = "/images/og-med13.png";
@@ -111,7 +113,7 @@ const routeDefinitions: RouteMetadataDefinition[] = [
     sitemap: true,
   },
   {
-    path: "/autoresearch",
+    path: RESEARCH_UPDATES_PATH,
     titleKey: "autoresearchPage.metaTitle",
     descriptionKey: "autoresearchPage.metaDescription",
     sitemap: true,

@@ -8,6 +8,7 @@ import SyndromeVideo from "@/components/SyndromeVideo";
 import SymposiumPlaylist from "@/components/SymposiumPlaylist";
 import StudyFindings from "@/components/StudyFindings";
 import { med13DisMechUrl } from "@/content/autoresearch";
+import { RESEARCH_UPDATES_PATH } from "@shared/route-metadata";
 import { scienceSections } from "@/content/science";
 
 export default function Science() {
@@ -93,7 +94,7 @@ export default function Science() {
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-foreground/85">{t("sciencePage.dismechBody")}</p>
               <p className="mt-3 max-w-2xl leading-relaxed text-foreground/85">{t("sciencePage.dismechProcess")}</p>
               <p className="mt-3 max-w-2xl leading-relaxed text-foreground/85">{t("sciencePage.dismechSupport")}</p>
-              <a href="/autoresearch" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <a href={RESEARCH_UPDATES_PATH} className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                 {t("sciencePage.dismechResearchLink")} <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
             </div>

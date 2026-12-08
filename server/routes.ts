@@ -5,7 +5,7 @@ import { storage } from "./storage";
 import { insertNewsletterSubscriberSchema, insertNewsletterSchema, insertSymposiumRegistrationSchema } from "@shared/schema";
 import { sendNewsletterEmail, sendNewsletterBatch, sendTestEmail } from "./email";
 import { syncSubscribersFromSheet } from "./googleSheets";
-import { buildLlmsTxt, buildSitemapXml, SITE_URL } from "@shared/route-metadata";
+import { buildLlmsTxt, buildSitemapXml, LEGACY_RESEARCH_PATHS, RESEARCH_UPDATES_PATH, SITE_URL } from "@shared/route-metadata";
 
 const GOOGLE_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbzI-YqFimBUMSKaSerTOYlhabtzygy7P2ZvtICm9elO221HFAR-dM8B7Bn9sVCDbW81/exec";
@@ -45,8 +45,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.redirect(301, "/fundraise");
   });
 
-  app.get("/autoresearhc", (_req, res) => {
-    res.redirect(301, "/autoresearch");
+  app.get([...LEGACY_RESEARCH_PATHS], (req, res) => {
+    const queryIndex = req.originalUrl.indexOf("?");
+    const search = queryIndex === -1 ? "" : req.originalUrl.slice(queryIndex);
+    res.redirect(301, RESEARCH_UPDATES_PATH + search);
   });
 
   app.get("/sitemap.xml", (_req, res) => {
