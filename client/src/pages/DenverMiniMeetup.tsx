@@ -1,23 +1,108 @@
 import { useEffect } from "react";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, CalendarDays, ChevronDown, Clock3, ExternalLink, Hotel, MapPin, TestTubes, Users, Video } from "lucide-react";
+import {
+  ArrowLeft,
+  CalendarDays,
+  Camera,
+  ChevronDown,
+  Clock3,
+  ExternalLink,
+  FileText,
+  Heart,
+  MapPin,
+  TestTubes,
+  Users,
+  Video,
+} from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
-const REGISTRATION_URL = "https://givebutter.com/mini-medopathies-family-meetup-denver-zfo4zv";
-const RARE_RECEPTION_URL = "https://fundraise.givesmart.com/e/9aSuZA?vid=1sokr3";
-const HOTEL_URL = "https://www.hyatt.com/events/en-US/group-booking/DENRD/G-SLC6";
+const PHOTOS_URL = "https://www.snappr.com/gallery/ee22d0eb-aeae-44b2-b78a-e8969fa28ea5";
 const AES_URL = "https://aesnet.org/AES-annual-meeting";
 const COMBINEDBRAIN_URL = "https://combinedbrain.org/";
 const SIMONS_SEARCHLIGHT_URL = "https://www.simonssearchlight.org/research/what-we-study/med13/";
 const MED12_URL = "https://www.med12.org/";
 const MED13L_URL = "https://med13l.org/";
-const DIRECTIONS_URL =
-  "https://www.google.com/maps/search/?api=1&query=1750+Welton+St%2C+Denver%2C+CO+80202";
+
+const SLIDE_DECKS = [
+  {
+    id: "welcome",
+    number: "01",
+    titleKey: "slide1Title",
+    presenterKey: "slide1Presenter",
+    href: "/events/denver-2026/01-welcome.pdf",
+    agendaIndex: 0,
+  },
+  {
+    id: "shared-different",
+    number: "02",
+    titleKey: "slide2Title",
+    presenterKey: "slide2Presenter",
+    href: "/events/denver-2026/02-what-is-shared-and-different.pdf",
+    agendaIndex: 1,
+  },
+  {
+    id: "seizures-spells",
+    number: "03",
+    titleKey: "slide3Title",
+    presenterKey: "slide3Presenter",
+    href: "/events/denver-2026/03-seizures-vs-spells-abbott.pdf",
+    agendaIndex: 2,
+  },
+  {
+    id: "fundraising",
+    number: "04",
+    titleKey: "slide4Title",
+    presenterKey: "slide4Presenter",
+    href: "/events/denver-2026/04-fundraising-shared-mission.pdf",
+    agendaIndex: 3,
+  },
+  {
+    id: "anticipatory-grief",
+    number: "05",
+    titleKey: "slide5Title",
+    presenterKey: "slide5Presenter",
+    href: "/events/denver-2026/05-anticipatory-grief-hopfgarten.pdf",
+    agendaIndex: 5,
+  },
+  {
+    id: "anticipatory-grief-handout",
+    number: "05b",
+    titleKey: "slide5bTitle",
+    presenterKey: "slide5bPresenter",
+    href: "/events/denver-2026/05b-anticipatory-grief-handout.pdf",
+    agendaIndex: 5,
+    isHandout: true,
+  },
+  {
+    id: "drug-repurposing",
+    number: "06",
+    titleKey: "slide6Title",
+    presenterKey: "slide6Presenter",
+    href: "/events/denver-2026/06-drug-repurposing-precision-medicine-ramirez.pdf",
+    agendaIndex: 6,
+  },
+  {
+    id: "eeg-biomarker",
+    number: "07",
+    titleKey: "slide7Title",
+    presenterKey: "slide7Presenter",
+    href: "/events/denver-2026/07-eeg-as-a-biomarker-pini.pdf",
+    agendaIndex: 7,
+  },
+  {
+    id: "closing",
+    number: "08",
+    titleKey: "slide8Title",
+    presenterKey: "slide8Presenter",
+    href: "/events/denver-2026/08-closing.pdf",
+    agendaIndex: null,
+  },
+] as const;
 
 export default function DenverMiniMeetup() {
   const { t } = useTranslation();
@@ -28,8 +113,10 @@ export default function DenverMiniMeetup() {
     const previousDescription = metaDescription?.getAttribute("content") ?? null;
     metaDescription?.setAttribute("content", t("denverMeetup.metaDescription"));
     const sectionId = window.location.hash.slice(1);
-    if (sectionId === "agenda" || sectionId === "speakers") {
-      window.requestAnimationFrame(() => document.getElementById(sectionId)?.scrollIntoView({ block: "start", behavior: "instant" }));
+    if (sectionId === "agenda" || sectionId === "speakers" || sectionId === "slides" || sectionId === "photos") {
+      window.requestAnimationFrame(() =>
+        document.getElementById(sectionId)?.scrollIntoView({ block: "start", behavior: "instant" }),
+      );
     }
 
     return () => {
@@ -70,7 +157,7 @@ export default function DenverMiniMeetup() {
                 </Link>
               </Button>
               <div className="mb-5 flex flex-wrap items-center gap-3">
-                {(["inPersonTag", "respiteTag", "virtualTag"] as const).map((key) => (
+                {(["recapDateTag", "recapFormatTag", "familyTag"] as const).map((key) => (
                   <Badge key={key} variant="secondary">{t(`denverMeetup.${key}`)}</Badge>
                 ))}
               </div>
@@ -80,27 +167,54 @@ export default function DenverMiniMeetup() {
               <h1 className="max-w-4xl font-heading text-4xl font-bold leading-tight text-primary sm:text-6xl">
                 {t("denverMeetup.title")}
               </h1>
-              <p className="mt-6 max-w-3xl text-lg leading-relaxed text-foreground/75 sm:text-xl">
-                {t("denverMeetup.intro")}
+              <p className="mt-6 max-w-3xl text-lg leading-relaxed text-foreground/80 sm:text-xl">
+                {t("denverMeetup.thankYouIntro")}
               </p>
-              <div className="mt-6 rounded-2xl border border-primary/15 bg-primary/5 p-6" data-testid="card-denver-virtual-option">
-                <Video className="h-6 w-6 text-primary" />
-                <h2 className="mt-3 font-heading text-2xl font-bold text-primary">{t("denverMeetup.virtualTitle")}</h2>
-                <p className="mt-2 text-muted-foreground">{t("denverMeetup.virtualBody")}</p>
-                <Button variant="outline" className="mt-5" asChild>
-                  <a href={REGISTRATION_URL} target="_blank" rel="noopener noreferrer">
-                    {t("denverMeetup.virtualButton")}<ExternalLink className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
-              </div>
-              <div className="mt-6 rounded-2xl bg-primary p-6 text-primary-foreground" data-testid="card-denver-in-person-tickets">
-                <h2 className="font-heading text-2xl font-bold">{t("denverMeetup.ticketsTitle")}</h2>
-                <p className="mt-2 text-primary-foreground/80">{t("denverMeetup.ticketsBody")}</p>
-                <Button variant="secondary" className="mt-5" asChild>
-                  <a href={REGISTRATION_URL} target="_blank" rel="noopener noreferrer">{t("denverMeetup.register")}<ExternalLink className="ml-2 h-4 w-4" /></a>
-                </Button>
+              <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/75">
+                {t("denverMeetup.thankYouFollowup")}
+              </p>
+
+              <div className="mt-8 grid gap-5 sm:grid-cols-2">
+                <div
+                  id="photos"
+                  className="flex flex-col justify-between rounded-2xl bg-primary p-6 text-primary-foreground scroll-mt-24"
+                  data-testid="card-denver-photos"
+                >
+                  <div>
+                    <Camera className="h-6 w-6 text-primary-foreground" aria-hidden="true" />
+                    <h2 className="mt-3 font-heading text-2xl font-bold">{t("denverMeetup.photosTitle")}</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-primary-foreground/85">{t("denverMeetup.photosBody")}</p>
+                  </div>
+                  <Button variant="secondary" className="mt-5 w-full sm:w-auto" asChild>
+                    <a href={PHOTOS_URL} target="_blank" rel="noopener noreferrer" data-testid="link-denver-photos">
+                      {t("denverMeetup.photosButton")}
+                      <ExternalLink className="ml-2 h-4 w-4" />
+                    </a>
+                  </Button>
+                </div>
+
+                <div
+                  className="flex flex-col justify-between rounded-2xl border border-primary/15 bg-card p-6"
+                  data-testid="card-denver-video-coming-soon"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <Video className="h-6 w-6 text-primary" aria-hidden="true" />
+                      <Badge variant="outline">{t("denverMeetup.videoBadge")}</Badge>
+                    </div>
+                    <h2 className="mt-3 font-heading text-2xl font-bold text-primary">{t("denverMeetup.videoTitle")}</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("denverMeetup.videoBody")}</p>
+                  </div>
+                  <Button variant="outline" className="mt-5 w-full sm:w-auto" asChild>
+                    <a href="#slides" data-testid="link-denver-jump-slides">
+                      <FileText className="mr-2 h-4 w-4" />
+                      {t("denverMeetup.jumpToSlides")}
+                    </a>
+                  </Button>
+                </div>
               </div>
             </div>
+
             <div className="mx-auto flex w-full max-w-md flex-col items-center justify-center gap-8 p-8 sm:p-10">
               <img
                 src="/images/medopathies_alliance_no_bg.png"
@@ -144,9 +258,16 @@ export default function DenverMiniMeetup() {
             <div className="space-y-6">
               <Card className="border-primary/15">
                 <CardContent className="space-y-6 p-6">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-secondary">
+                    <Heart className="h-4 w-4" aria-hidden="true" />
+                    <span>{t("denverMeetup.eventSummaryLabel")}</span>
+                  </div>
                   <div className="flex gap-3">
                     <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                    <div><p className="font-semibold">{t("denverMeetup.date")}</p><p className="text-sm text-muted-foreground">{t("denverMeetup.day")}</p></div>
+                    <div>
+                      <p className="font-semibold">{t("denverMeetup.date")}</p>
+                      <p className="text-sm text-muted-foreground">{t("denverMeetup.day")}</p>
+                    </div>
                   </div>
                   <div className="flex gap-3">
                     <Clock3 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
@@ -154,11 +275,11 @@ export default function DenverMiniMeetup() {
                   </div>
                   <div className="flex gap-3">
                     <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                    <div><p className="font-semibold">{t("denverMeetup.venue")}</p><p className="text-sm text-muted-foreground">{t("denverMeetup.address")}</p></div>
+                    <div>
+                      <p className="font-semibold">{t("denverMeetup.venue")}</p>
+                      <p className="text-sm text-muted-foreground">{t("denverMeetup.address")}</p>
+                    </div>
                   </div>
-                  <Button variant="outline" className="w-full" asChild>
-                    <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">{t("denverMeetup.directions")}<ExternalLink className="ml-2 h-4 w-4" /></a>
-                  </Button>
                 </CardContent>
               </Card>
 
@@ -166,8 +287,7 @@ export default function DenverMiniMeetup() {
                 <CardContent className="p-6">
                   <p className="text-xs font-semibold uppercase tracking-wider text-secondary">{t("denverMeetup.receptionDetailsLabel")}</p>
                   <h2 className="mt-2 font-heading text-xl font-bold">{t("denverMeetup.receptionTitle")}</h2>
-                  <h3 className="mt-5 text-xs font-semibold uppercase tracking-wider text-primary">{t("denverMeetup.receptionWhenWhere")}</h3>
-                  <div className="mt-3 flex items-start gap-2 text-sm">
+                  <div className="mt-4 flex items-start gap-2 text-sm">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                     <div>
                       <p className="font-semibold">{t("denverMeetup.receptionVenue")}</p>
@@ -178,88 +298,121 @@ export default function DenverMiniMeetup() {
                     <CalendarDays className="h-4 w-4 shrink-0 text-primary" />
                     {t("denverMeetup.receptionDate")}
                   </p>
-                  <h3 className="mt-6 border-t pt-5 text-xs font-semibold uppercase tracking-wider text-primary">{t("denverMeetup.receptionWhatToKnow")}</h3>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
-                    {(["receptionAdmission", "receptionWelcome", "receptionAttire", "receptionRefreshments"] as const).map((key) => (
-                      <li key={key}>{t(`denverMeetup.${key}`)}</li>
-                    ))}
-                  </ul>
-                  <p className="mt-4 text-sm leading-relaxed text-foreground">{t("denverMeetup.receptionDescription")}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t("denverMeetup.receptionRecap")}</p>
                   <Button variant="outline" className="mt-5 w-full" asChild>
-                    <a href={RARE_RECEPTION_URL} target="_blank" rel="noopener noreferrer" data-testid="link-denver-rare-reception">
-                      {t("denverMeetup.receptionLink")}
+                    <a href={PHOTOS_URL} target="_blank" rel="noopener noreferrer" data-testid="link-denver-rare-reception">
+                      <Camera className="mr-2 h-4 w-4" />
+                      {t("denverMeetup.receptionPhotosLink")}
                       <ExternalLink className="ml-2 h-4 w-4" />
                     </a>
                   </Button>
                 </CardContent>
               </Card>
 
-              <Card className="border-secondary/30 bg-secondary/10">
-                <CardContent className="p-6">
-                  <Hotel className="h-6 w-6 text-primary" />
-                  <h2 className="mt-3 font-heading text-xl font-bold">{t("denverMeetup.hotelTitle")}</h2>
-                  <p className="mt-2 text-muted-foreground">{t("denverMeetup.hotelBody")}</p>
-                  <p className="mt-3 font-semibold">{t("denverMeetup.hotelCode")}</p>
-                  <Button className="mt-5 w-full" asChild>
-                    <a href={HOTEL_URL} target="_blank" rel="noopener noreferrer">{t("denverMeetup.bookHotel")}<ExternalLink className="ml-2 h-4 w-4" /></a>
-                  </Button>
-                </CardContent>
-              </Card>
+              <div className="rounded-2xl border border-primary/15 bg-primary/5 p-5">
+                <TestTubes className="h-6 w-6 text-primary" />
+                <h2 className="mt-3 font-heading text-xl font-bold">{t("denverMeetup.biosampleTitle")}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("denverMeetup.biosampleBody")}</p>
+                <div className="mt-5 grid grid-cols-2 gap-3">
+                  <a
+                    href={COMBINEDBRAIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-20 items-center justify-center p-3 transition-opacity hover:opacity-75"
+                    aria-label={t("denverMeetup.combinedBrainLink")}
+                  >
+                    <img src="/images/combined_brain.png" alt="COMBINEDBrain" className="max-h-12 w-full object-contain" />
+                  </a>
+                  <a
+                    href={SIMONS_SEARCHLIGHT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-20 items-center justify-center p-3 transition-opacity hover:opacity-75"
+                    aria-label={t("denverMeetup.simonsLink")}
+                  >
+                    <img src="/images/simons-searchlight-logo.png" alt="Simons Searchlight" className="max-h-12 w-full object-contain" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-secondary/30 bg-secondary/10 p-5">
+                <Users className="h-6 w-6 text-primary" />
+                <h2 className="mt-3 font-heading text-xl font-bold">{t("denverMeetup.supportTitle")}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("denverMeetup.supportBody")}</p>
+                <Button variant="ghost" className="mt-3 h-auto p-0 underline underline-offset-4" asChild>
+                  <a href={AES_URL} target="_blank" rel="noopener noreferrer">
+                    {t("denverMeetup.aesLink")}
+                    <ExternalLink className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+              </div>
             </div>
 
             <div className="space-y-10">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-primary/15 bg-primary/5 p-5">
-                  <TestTubes className="h-6 w-6 text-primary" />
-                  <h2 className="mt-3 font-heading text-xl font-bold">{t("denverMeetup.biosampleTitle")}</h2>
-                  <p className="mt-2 text-muted-foreground">{t("denverMeetup.biosampleBody")}</p>
-                  <div className="mt-5 grid grid-cols-2 gap-3">
-                    <a
-                      href={COMBINEDBRAIN_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex min-h-20 items-center justify-center p-3 transition-opacity hover:opacity-75"
-                      aria-label={t("denverMeetup.combinedBrainLink")}
+              <section id="slides" className="scroll-mt-24" aria-labelledby="denver-slides-title" data-testid="section-denver-slides">
+                <h2 id="denver-slides-title" className="font-heading text-3xl font-bold text-primary">
+                  {t("denverMeetup.slidesTitle")}
+                </h2>
+                <p className="mt-2 text-muted-foreground">{t("denverMeetup.slidesIntro")}</p>
+                <div className="mt-6 divide-y rounded-2xl border bg-card px-5">
+                  {SLIDE_DECKS.map((deck) => (
+                    <div
+                      key={deck.id}
+                      className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between"
+                      data-testid={`denver-slide-${deck.id}`}
                     >
-                      <img src="/images/combined_brain.png" alt="COMBINEDBrain" className="max-h-12 w-full object-contain" />
-                    </a>
-                    <a
-                      href={SIMONS_SEARCHLIGHT_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex min-h-20 items-center justify-center p-3 transition-opacity hover:opacity-75"
-                      aria-label={t("denverMeetup.simonsLink")}
-                    >
-                      <img src="/images/simons-searchlight-logo.png" alt="Simons Searchlight" className="max-h-12 w-full object-contain" />
-                    </a>
-                  </div>
+                      <div className="flex min-w-0 items-start gap-3">
+                        <span className="mt-0.5 inline-flex h-7 w-10 shrink-0 items-center justify-center rounded-md bg-primary/10 font-mono text-xs font-semibold text-primary">
+                          {deck.number}
+                        </span>
+                        <div className="min-w-0">
+                          <h3 className="font-heading font-bold text-foreground">{t(`denverMeetup.${deck.titleKey}`)}</h3>
+                          <p className="mt-0.5 text-sm text-muted-foreground">{t(`denverMeetup.${deck.presenterKey}`)}</p>
+                        </div>
+                      </div>
+                      <Button variant="outline" size="sm" className="shrink-0 self-start sm:self-center" asChild>
+                        <a href={deck.href} target="_blank" rel="noopener noreferrer">
+                          <FileText className="mr-2 h-4 w-4" />
+                          {"isHandout" in deck && deck.isHandout ? t("denverMeetup.openHandoutPdf") : t("denverMeetup.openSlidePdf")}
+                        </a>
+                      </Button>
+                    </div>
+                  ))}
                 </div>
-                <div className="rounded-2xl border border-secondary/30 bg-secondary/10 p-5">
-                  <Users className="h-6 w-6 text-primary" />
-                  <h2 className="mt-3 font-heading text-xl font-bold">{t("denverMeetup.supportTitle")}</h2>
-                  <p className="mt-2 text-muted-foreground">{t("denverMeetup.supportBody")}</p>
-                  <Button variant="ghost" className="mt-3 h-auto p-0 underline underline-offset-4" asChild>
-                    <a href={AES_URL} target="_blank" rel="noopener noreferrer">
-                      {t("denverMeetup.aesLink")}
-                      <ExternalLink className="ml-2 h-4 w-4" />
-                    </a>
-                  </Button>
-                </div>
-              </div>
+              </section>
 
               <div id="agenda" className="scroll-mt-24" data-testid="section-denver-agenda">
                 <h2 className="font-heading text-3xl font-bold text-primary">{t("denverMeetup.agendaTitle")}</h2>
                 <p className="mt-2 text-muted-foreground">{t("denverMeetup.agendaNote")}</p>
                 <div className="mt-6 divide-y rounded-2xl border bg-card px-5">
-                  {agenda.map(([time, title, body]) => (
-                    <div key={time} className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]">
-                      <p className="font-semibold text-secondary">{t(`denverMeetup.${time}`)}</p>
-                      <div>
-                        <h3 className="font-heading font-bold">{t(`denverMeetup.${title}`)}</h3>
-                        {body && <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`denverMeetup.${body}`)}</p>}
+                  {agenda.map(([time, title, body], index) => {
+                    const matchingDecks = SLIDE_DECKS.filter((deck) => deck.agendaIndex === index);
+                    return (
+                      <div key={time} className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]">
+                        <p className="font-semibold text-secondary">{t(`denverMeetup.${time}`)}</p>
+                        <div>
+                          <h3 className="font-heading font-bold">{t(`denverMeetup.${title}`)}</h3>
+                          {body && <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`denverMeetup.${body}`)}</p>}
+                          {matchingDecks.length > 0 && (
+                            <div className="mt-3 flex flex-wrap gap-3">
+                              {matchingDecks.map((deck) => (
+                                <a
+                                  key={deck.id}
+                                  href={deck.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 hover:text-primary/80"
+                                >
+                                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                                  {"isHandout" in deck && deck.isHandout ? t("denverMeetup.openHandoutPdf") : t("denverMeetup.openSlidePdf")}
+                                </a>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 
@@ -291,7 +444,6 @@ export default function DenverMiniMeetup() {
                   ))}
                 </div>
               </section>
-
             </div>
           </div>
         </section>
