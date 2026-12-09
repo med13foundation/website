@@ -183,66 +183,9 @@ export default function DenverMiniMeetup() {
               <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/75">
                 {t("denverMeetup.thankYouFollowup")}
               </p>
-
-              <div className="mt-8 grid gap-5 sm:grid-cols-2">
-                <div
-                  id="photos"
-                  className="flex flex-col justify-between rounded-2xl bg-primary p-6 text-primary-foreground scroll-mt-24"
-                  data-testid="card-denver-photos"
-                >
-                  <div>
-                    <Camera className="h-6 w-6 text-primary-foreground" aria-hidden="true" />
-                    <h2 className="mt-3 font-heading text-2xl font-bold">{t("denverMeetup.photosTitle")}</h2>
-                    <p className="mt-2 text-sm leading-relaxed text-primary-foreground/85">{t("denverMeetup.photosBody")}</p>
-                    <div className="mt-4 grid grid-cols-3 gap-2" data-testid="denver-photo-previews">
-                      {GALLERY_PREVIEWS.map((photo) => (
-                        <a
-                          key={photo.src}
-                          href={PHOTOS_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group overflow-hidden rounded-lg bg-primary-foreground/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
-                        >
-                          <img
-                            src={photo.src}
-                            alt={t(`denverMeetup.${photo.altKey}`)}
-                            className="aspect-[4/3] w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
-                          />
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                  <Button variant="secondary" className="mt-5 w-full sm:w-auto" asChild>
-                    <a href={PHOTOS_URL} target="_blank" rel="noopener noreferrer" data-testid="link-denver-photos">
-                      {t("denverMeetup.photosButton")}
-                      <ExternalLink className="ml-2 h-4 w-4" />
-                    </a>
-                  </Button>
-                </div>
-
-                <div
-                  className="flex flex-col justify-between rounded-2xl border border-primary/15 bg-card p-6"
-                  data-testid="card-denver-video-coming-soon"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <Video className="h-6 w-6 text-primary" aria-hidden="true" />
-                      <Badge variant="outline">{t("denverMeetup.videoBadge")}</Badge>
-                    </div>
-                    <h2 className="mt-3 font-heading text-2xl font-bold text-primary">{t("denverMeetup.videoTitle")}</h2>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("denverMeetup.videoBody")}</p>
-                  </div>
-                  <Button variant="outline" className="mt-5 w-full sm:w-auto" asChild>
-                    <a href="#agenda" data-testid="link-denver-jump-slides">
-                      <FileText className="mr-2 h-4 w-4" />
-                      {t("denverMeetup.jumpToSlides")}
-                    </a>
-                  </Button>
-                </div>
-              </div>
             </div>
 
-            <div className="mx-auto flex w-full max-w-md flex-col items-center justify-center gap-8 p-8 sm:p-10">
+            <div className="mx-auto flex w-full max-w-md flex-col items-center justify-center gap-8 p-6 sm:p-8">
               <img
                 src="/images/medopathies_alliance_no_bg.png"
                 alt={t("denverMeetup.medopathiesLogoAlt")}
@@ -276,6 +219,73 @@ export default function DenverMiniMeetup() {
                   />
                 </a>
               </div>
+            </div>
+          </div>
+
+          <div className="relative mx-auto mt-10 grid max-w-6xl gap-5 lg:grid-cols-[1.65fr_0.85fr]">
+            <div
+              id="photos"
+              className="flex flex-col justify-between rounded-2xl bg-primary p-6 text-primary-foreground scroll-mt-24 sm:p-7"
+              data-testid="card-denver-photos"
+            >
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <Camera className="h-6 w-6 text-primary-foreground" aria-hidden="true" />
+                    <h2 className="font-heading text-2xl font-bold">{t("denverMeetup.photosTitle")}</h2>
+                  </div>
+                  <Button variant="secondary" size="sm" className="hidden sm:inline-flex" asChild>
+                    <a href={PHOTOS_URL} target="_blank" rel="noopener noreferrer" data-testid="link-denver-photos">
+                      {t("denverMeetup.photosButton")}
+                      <ExternalLink className="ml-2 h-4 w-4" />
+                    </a>
+                  </Button>
+                </div>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-primary-foreground/85">{t("denverMeetup.photosBody")}</p>
+                <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3" data-testid="denver-photo-previews">
+                  {GALLERY_PREVIEWS.map((photo, index) => (
+                    <a
+                      key={photo.src}
+                      href={PHOTOS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`group overflow-hidden rounded-xl bg-primary-foreground/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground ${index === 0 ? "col-span-2 sm:col-span-1" : ""}`}
+                    >
+                      <img
+                        src={photo.src}
+                        alt={t(`denverMeetup.${photo.altKey}`)}
+                        className="aspect-[4/3] w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
+                      />
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <Button variant="secondary" className="mt-5 w-full sm:hidden" asChild>
+                <a href={PHOTOS_URL} target="_blank" rel="noopener noreferrer">
+                  {t("denverMeetup.photosButton")}
+                  <ExternalLink className="ml-2 h-4 w-4" />
+                </a>
+              </Button>
+            </div>
+
+            <div
+              className="flex flex-col justify-between rounded-2xl border border-primary/15 bg-card p-6 sm:p-7"
+              data-testid="card-denver-video-coming-soon"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <Video className="h-6 w-6 text-primary" aria-hidden="true" />
+                  <Badge variant="outline">{t("denverMeetup.videoBadge")}</Badge>
+                </div>
+                <h2 className="mt-3 font-heading text-2xl font-bold text-primary">{t("denverMeetup.videoTitle")}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("denverMeetup.videoBody")}</p>
+              </div>
+              <Button variant="outline" className="mt-5 w-full sm:w-auto" asChild>
+                <a href="#agenda" data-testid="link-denver-jump-slides">
+                  <FileText className="mr-2 h-4 w-4" />
+                  {t("denverMeetup.jumpToSlides")}
+                </a>
+              </Button>
             </div>
           </div>
         </section>
