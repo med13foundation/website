@@ -22,6 +22,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
 const PHOTOS_URL = "https://www.snappr.com/gallery/ee22d0eb-aeae-44b2-b78a-e8969fa28ea5";
+const GALLERY_PREVIEWS = [
+  { src: "/images/denver-meetup/group-photo.webp", altKey: "photoGroupAlt" },
+  { src: "/images/denver-meetup/family-portrait.webp", altKey: "photoFamilyAlt" },
+  { src: "/images/denver-meetup/reception-music.webp", altKey: "photoMusicAlt" },
+] as const;
 const AES_URL = "https://aesnet.org/AES-annual-meeting";
 const COMBINEDBRAIN_URL = "https://combinedbrain.org/";
 const SIMONS_SEARCHLIGHT_URL = "https://www.simonssearchlight.org/research/what-we-study/med13/";
@@ -189,6 +194,23 @@ export default function DenverMiniMeetup() {
                     <Camera className="h-6 w-6 text-primary-foreground" aria-hidden="true" />
                     <h2 className="mt-3 font-heading text-2xl font-bold">{t("denverMeetup.photosTitle")}</h2>
                     <p className="mt-2 text-sm leading-relaxed text-primary-foreground/85">{t("denverMeetup.photosBody")}</p>
+                    <div className="mt-4 grid grid-cols-3 gap-2" data-testid="denver-photo-previews">
+                      {GALLERY_PREVIEWS.map((photo) => (
+                        <a
+                          key={photo.src}
+                          href={PHOTOS_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group overflow-hidden rounded-lg bg-primary-foreground/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
+                        >
+                          <img
+                            src={photo.src}
+                            alt={t(`denverMeetup.${photo.altKey}`)}
+                            className="aspect-[4/3] w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
+                          />
+                        </a>
+                      ))}
+                    </div>
                   </div>
                   <Button variant="secondary" className="mt-5 w-full sm:w-auto" asChild>
                     <a href={PHOTOS_URL} target="_blank" rel="noopener noreferrer" data-testid="link-denver-photos">
