@@ -100,7 +100,7 @@ const SLIDE_DECKS = [
     titleKey: "slide8Title",
     presenterKey: "slide8Presenter",
     href: "/events/denver-2026/08-closing.pdf",
-    agendaIndex: null,
+    agendaIndex: 10,
   },
 ] as const;
 
@@ -113,9 +113,13 @@ export default function DenverMiniMeetup() {
     const previousDescription = metaDescription?.getAttribute("content") ?? null;
     metaDescription?.setAttribute("content", t("denverMeetup.metaDescription"));
     const sectionId = window.location.hash.slice(1);
-    if (sectionId === "agenda" || sectionId === "speakers" || sectionId === "slides" || sectionId === "photos") {
+    if (sectionId === "agenda" || sectionId === "speakers" || sectionId === "photos") {
       window.requestAnimationFrame(() =>
         document.getElementById(sectionId)?.scrollIntoView({ block: "start", behavior: "instant" }),
+      );
+    } else if (sectionId === "slides") {
+      window.requestAnimationFrame(() =>
+        document.getElementById("agenda")?.scrollIntoView({ block: "start", behavior: "instant" }),
       );
     }
 
@@ -138,6 +142,7 @@ export default function DenverMiniMeetup() {
     ["agenda8Time", "agenda8Title", "agenda8Body"],
     ["agenda9Time", "agenda9Title", "agenda9Body"],
     ["agenda10Time", "agenda10Title", "agenda10Body"],
+    ["agendaClosingTime", "slide8Title", "agendaClosingBody"],
     ["agenda11Time", "agenda11Title", "agenda11Body"],
   ] as const;
   const speakers = ["megan", "maria", "nicolo", "katie", "kelly", "amy", "ricardo", "vanessa", "lindsay", "sarah"] as const;
@@ -206,7 +211,7 @@ export default function DenverMiniMeetup() {
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("denverMeetup.videoBody")}</p>
                   </div>
                   <Button variant="outline" className="mt-5 w-full sm:w-auto" asChild>
-                    <a href="#slides" data-testid="link-denver-jump-slides">
+                    <a href="#agenda" data-testid="link-denver-jump-slides">
                       <FileText className="mr-2 h-4 w-4" />
                       {t("denverMeetup.jumpToSlides")}
                     </a>
@@ -349,38 +354,6 @@ export default function DenverMiniMeetup() {
             </div>
 
             <div className="space-y-10">
-              <section id="slides" className="scroll-mt-24" aria-labelledby="denver-slides-title" data-testid="section-denver-slides">
-                <h2 id="denver-slides-title" className="font-heading text-3xl font-bold text-primary">
-                  {t("denverMeetup.slidesTitle")}
-                </h2>
-                <p className="mt-2 text-muted-foreground">{t("denverMeetup.slidesIntro")}</p>
-                <div className="mt-6 divide-y rounded-2xl border bg-card px-5">
-                  {SLIDE_DECKS.map((deck) => (
-                    <div
-                      key={deck.id}
-                      className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between"
-                      data-testid={`denver-slide-${deck.id}`}
-                    >
-                      <div className="flex min-w-0 items-start gap-3">
-                        <span className="mt-0.5 inline-flex h-7 w-10 shrink-0 items-center justify-center rounded-md bg-primary/10 font-mono text-xs font-semibold text-primary">
-                          {deck.number}
-                        </span>
-                        <div className="min-w-0">
-                          <h3 className="font-heading font-bold text-foreground">{t(`denverMeetup.${deck.titleKey}`)}</h3>
-                          <p className="mt-0.5 text-sm text-muted-foreground">{t(`denverMeetup.${deck.presenterKey}`)}</p>
-                        </div>
-                      </div>
-                      <Button variant="outline" size="sm" className="shrink-0 self-start sm:self-center" asChild>
-                        <a href={deck.href} target="_blank" rel="noopener noreferrer">
-                          <FileText className="mr-2 h-4 w-4" />
-                          {"isHandout" in deck && deck.isHandout ? t("denverMeetup.openHandoutPdf") : t("denverMeetup.openSlidePdf")}
-                        </a>
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-              </section>
-
               <div id="agenda" className="scroll-mt-24" data-testid="section-denver-agenda">
                 <h2 className="font-heading text-3xl font-bold text-primary">{t("denverMeetup.agendaTitle")}</h2>
                 <p className="mt-2 text-muted-foreground">{t("denverMeetup.agendaNote")}</p>
@@ -388,24 +361,26 @@ export default function DenverMiniMeetup() {
                   {agenda.map(([time, title, body], index) => {
                     const matchingDecks = SLIDE_DECKS.filter((deck) => deck.agendaIndex === index);
                     return (
-                      <div key={time} className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]">
+                      <div key={time} className="grid gap-3 py-5 sm:grid-cols-[8rem_1fr]">
                         <p className="font-semibold text-secondary">{t(`denverMeetup.${time}`)}</p>
                         <div>
                           <h3 className="font-heading font-bold">{t(`denverMeetup.${title}`)}</h3>
                           {body && <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`denverMeetup.${body}`)}</p>}
                           {matchingDecks.length > 0 && (
-                            <div className="mt-3 flex flex-wrap gap-3">
+                            <div className="mt-3 flex flex-wrap gap-2">
                               {matchingDecks.map((deck) => (
-                                <a
+                                <Button
                                   key={deck.id}
-                                  href={deck.href}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 hover:text-primary/80"
+                                  variant="outline"
+                                  size="sm"
+                                  asChild
+                                  data-testid={`denver-slide-${deck.id}`}
                                 >
-                                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                                  {"isHandout" in deck && deck.isHandout ? t("denverMeetup.openHandoutPdf") : t("denverMeetup.openSlidePdf")}
-                                </a>
+                                  <a href={deck.href} target="_blank" rel="noopener noreferrer">
+                                    <FileText className="mr-2 h-3.5 w-3.5" aria-hidden="true" />
+                                    {"isHandout" in deck && deck.isHandout ? t("denverMeetup.openHandoutPdf") : t("denverMeetup.openSlidePdf")}
+                                  </a>
+                                </Button>
                               ))}
                             </div>
                           )}
