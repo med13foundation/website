@@ -49,7 +49,13 @@ Natural history survey depth has two distinct measures: median completion of ass
 
 **Why:** The November 2026 refresh replaces the previously approved scored-instrument cohort percentage with median assigned-survey completion. Those percentages measure different things.
 
-**How to apply:** Never calculate the median from the scored-instrument numerator and enrollment denominator. Do not imply full study-survey completion. Keep detailed findings and the poster on Science; Impact retains high-level indicators with links to Science.
+**How to apply:** Never calculate the median from the scored-instrument numerator and enrollment denominator. Do not imply full study-survey completion. Keep detailed aggregate findings on Science; Impact retains high-level indicators with links to Science.
+
+Do not publish natural history posters or downloadable files that show individual participant variants on the public website.
+
+**Why:** On December 9, 2026, the organizer asked to remove the natural history poster specifically because it showed participant variants.
+
+**How to apply:** Keep only aggregate study-export counts and variant-class summaries on the website; never embed or serve poster PDFs or preview images that display individual variants without explicit approval of a redacted version.
 
 The homepage dashboard is a summary of the Impact and Progress topline metrics, not a separate set of community-size statistics.
 

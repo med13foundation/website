@@ -1,8 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { ArrowUpRight, FileText } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { NATURAL_HISTORY_STUDY_URL } from "@/lib/links";
-
-const POSTER_URL = "/research/med13-natural-history-dec-2026.pdf";
 
 export default function StudyFindings() {
   const { t } = useTranslation();
@@ -31,27 +29,18 @@ export default function StudyFindings() {
           {t("sciencePage.findingsLimitations")}
         </p>
 
-        <figure className="mt-10 overflow-hidden rounded-2xl border border-[#c7ded9] bg-white">
-          <a href={POSTER_URL} target="_blank" rel="noopener noreferrer" className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-            <img src="/research/med13-natural-history-dec-2026.png" alt={t("sciencePage.posterAlt")} width={1800} height={1350} loading="lazy" className="h-auto w-full" />
-          </a>
-          <figcaption className="border-t border-[#c7ded9] p-6">
-            <h3 className="font-heading text-xl font-bold text-primary">{t("sciencePage.posterTitle")}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-foreground/75">{t("sciencePage.posterSource")}</p>
-            <div className="mt-5 flex flex-wrap gap-4">
-              <a href={POSTER_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded font-semibold text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-                <FileText className="h-4 w-4" aria-hidden="true" />{t("sciencePage.posterAction")}
-              </a>
-              <a href="/for-families#natural-history" className="inline-flex items-center gap-2 rounded font-semibold text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-                {t("sciencePage.enrollAction")}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a href={NATURAL_HISTORY_STUDY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded font-semibold text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-                {t("sciencePage.matrixAction")}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-foreground/75">{t("sciencePage.enrollNote")}</p>
-          </figcaption>
-        </figure>
+        <div className="mt-10 rounded-2xl border border-[#c7ded9] bg-white p-6">
+          <p className="text-sm leading-relaxed text-foreground/75">{t("sciencePage.studySource")}</p>
+          <div className="mt-5 flex flex-wrap gap-4">
+            <a href="/for-families#natural-history" className="inline-flex items-center gap-2 rounded font-semibold text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              {t("sciencePage.enrollAction")}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a href={NATURAL_HISTORY_STUDY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded font-semibold text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              {t("sciencePage.matrixAction")}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+          <p className="mt-4 text-sm leading-relaxed text-foreground/75">{t("sciencePage.enrollNote")}</p>
+        </div>
       </div>
     </section>
   );
