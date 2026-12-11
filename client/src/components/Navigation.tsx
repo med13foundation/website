@@ -65,6 +65,11 @@ export default function Navigation() {
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
+                  <a href="/who-we-are#regional-ambassadors" data-testid="link-about-ambassadors">
+                    {t('nav.aboutAmbassadors')}
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
                   <a href="/who-we-are#scientific-advisory-board" data-testid="link-about-scientific-advisors">
                     {t('nav.aboutScientificAdvisors')}
                   </a>
@@ -245,6 +250,7 @@ export default function Navigation() {
                   ["#our-story", "aboutStory", "story"],
                   ["#board-of-directors", "aboutBoard", "board"],
                   ["#our-team", "aboutTeam", "team"],
+                  ["#regional-ambassadors", "aboutAmbassadors", "ambassadors"],
                   ["#scientific-advisory-board", "aboutScientificAdvisors", "scientific-advisors"],
                   ["#clinical-advisory-board", "aboutClinicalAdvisors", "clinical-advisors"],
                   ["#board-openings", "aboutBoardOpenings", "board-openings"],

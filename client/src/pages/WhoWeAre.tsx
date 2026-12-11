@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Mail, Users, Microscope, Stethoscope, Handshake, Award, ExternalLink } from "lucide-react";
+import { Mail, Users, Microscope, Stethoscope, Handshake, Award, ExternalLink, MapPin } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
@@ -62,6 +62,16 @@ const staff: Member[] = [
     roleKey: "whoWeAre.staff2Role",
     photo: "/images/izabela_rezende_no_bg.png",
     bioKey: "whoWeAre.staff2Bio",
+  },
+];
+
+const regionalAmbassadors: Member[] = [
+  {
+    id: "anna-kocab",
+    name: "Anna Kocab",
+    roleKey: "whoWeAre.ambassador1Role",
+    photo: "/images/anna_kocab_no_bg.png",
+    bioKey: "whoWeAre.ambassador1Bio",
   },
 ];
 
@@ -353,8 +363,28 @@ export default function WhoWeAre() {
         </div>
       </section>
 
+      {/* Regional Ambassadors */}
+      <section id="regional-ambassadors" className="scroll-mt-16 py-16 bg-muted/40" data-testid="section-who-ambassadors">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <div className="flex justify-center mb-3">
+              <MapPin className="h-8 w-8 text-[#2D7A89]" aria-hidden="true" />
+            </div>
+            <h2 className="text-3xl font-heading font-bold text-foreground mb-2">
+              {t("whoWeAre.ambassadorsTitle")}
+            </h2>
+            <p className="text-muted-foreground">{t("whoWeAre.ambassadorsSubtitle")}</p>
+          </div>
+          <div className={regionalAmbassadors.length === 1 ? "max-w-sm mx-auto" : "grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-4xl mx-auto"}>
+            {regionalAmbassadors.map((m) => (
+              <MemberCard key={m.id} member={m} />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Scientific Advisory Board */}
-      <section id="scientific-advisory-board" className="scroll-mt-16 py-16 bg-muted/40" data-testid="section-who-sab">
+      <section id="scientific-advisory-board" className="scroll-mt-16 py-16" data-testid="section-who-sab">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="flex justify-center mb-3">
