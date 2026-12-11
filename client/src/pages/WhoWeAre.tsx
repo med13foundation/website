@@ -28,8 +28,6 @@ const directors: Member[] = [
   },
   { id: "alvaro-alvarez", name: "Álvaro Álvarez Peralta", roleKey: "whoWeAre.director2Role", photo: "/images/alvaro_alvarez_no_bg.png", bioKey: "whoWeAre.director2Bio" },
   { id: "ed-krystosik", name: "Ed Krystosik", roleKey: "whoWeAre.director3Role", photo: "/images/ed_krystosik_no_bg.png", bioKey: "whoWeAre.director3Bio" },
-  { id: "cindy-badon", name: "Cindy Badon", roleKey: "whoWeAre.director4Role", photo: "/images/cindy_badon_no_bg.png", bioKey: "whoWeAre.director4Bio" },
-  { id: "marissa-shorey", name: "Marissa Shorey, PMP", roleKey: "whoWeAre.director5Role", photo: "/images/marissa_shorey_no_bg.png", bioKey: "whoWeAre.director5Bio" },
   {
     id: "riyad-hafeez",
     name: "Riyad Hafeez",
@@ -73,6 +71,8 @@ const regionalAmbassadors: Member[] = [
     photo: "/images/anna_kocab_no_bg.png",
     bioKey: "whoWeAre.ambassador1Bio",
   },
+  { id: "cindy-badon", name: "Cindy Badon", roleKey: "whoWeAre.director4Role", photo: "/images/cindy_badon_no_bg.png", bioKey: "whoWeAre.director4Bio" },
+  { id: "marissa-shorey", name: "Marissa Shorey, PMP", roleKey: "whoWeAre.director5Role", photo: "/images/marissa_shorey_no_bg.png", bioKey: "whoWeAre.director5Bio" },
 ];
 
 const advisors: Member[] = [
@@ -312,7 +312,6 @@ export default function WhoWeAre() {
           <h2 className="text-3xl font-heading font-bold text-foreground mb-6 text-center">
             {t("whoWeAre.storyTitle")}
           </h2>
-          <p className="text-muted-foreground mb-4">{t("whoWeAre.storyContent1")}</p>
           <p className="text-muted-foreground mb-8">{t("whoWeAre.storyContent2")}</p>
           <blockquote className="text-center px-6 py-8 rounded-md bg-[#68B0AB]/10">
             <p className="text-xl font-highlight italic text-[#1d5f66] mb-3">
@@ -335,7 +334,7 @@ export default function WhoWeAre() {
             </h2>
             <p className="text-muted-foreground">{t("whoWeAre.boardSubtitle")}</p>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-4xl mx-auto">
             {directors.map((m) => (
               <MemberCard key={m.id} member={m} />
             ))}
