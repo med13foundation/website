@@ -3,10 +3,10 @@ import { useTranslation } from "react-i18next";
 import { RESEARCH_UPDATES_PATH } from "@shared/route-metadata";
 import { med13DisMechUrl } from "@/content/autoresearch";
 
-type Props = { id?: string; showResearchLink?: boolean; language?: "en" };
+type Props = { id?: string; showResearchLink?: boolean };
 
-export default function DisMechContext({ id = "dismech", showResearchLink = true, language }: Props) {
-  const { t } = useTranslation(undefined, { lng: language });
+export default function DisMechContext({ id = "dismech", showResearchLink = true }: Props) {
+  const { t } = useTranslation();
   const titleId = `${id}-title`;
 
   return (

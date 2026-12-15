@@ -207,7 +207,7 @@ export default function Navigation() {
           <button
             className="xl:hidden p-2 hover-elevate rounded-md"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-label={t(mobileMenuOpen ? "nav.closeMenu" : "nav.openMenu")}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
             data-testid="button-mobile-menu"
