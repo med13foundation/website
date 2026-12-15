@@ -14,7 +14,7 @@ const languages = [
 ];
 
 export default function LanguageSwitcher() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const handleLanguageChange = (value: string) => {
     i18n.changeLanguage(value);
@@ -25,15 +25,16 @@ export default function LanguageSwitcher() {
       <SelectTrigger 
         className="w-auto gap-2 bg-transparent border-none hover-elevate" 
         data-testid="select-language"
-        aria-label="Select language"
+        aria-label={t("language.select")}
       >
-        <Globe className="h-4 w-4" />
+        <Globe className="h-4 w-4" aria-hidden="true" />
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
         {languages.map((lang) => (
           <SelectItem 
-            key={lang.code} 
+            key={lang.code}
+            lang={lang.code}
             value={lang.code}
             data-testid={`option-lang-${lang.code}`}
           >

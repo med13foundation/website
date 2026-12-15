@@ -1,6 +1,8 @@
 {
   "nav": {
     "med13Syndrome": "What is MED13 syndrome?",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
     "autoresearch": "MED13 Research Updates",
     "science": "Science",
     "logo": "MED13 Foundation",
@@ -41,7 +43,7 @@
     "eyebrow": "Science for families",
     "title": "MED13 Research Updates",
     "intro": "It can be hard to know what a MED13 study means for your family. We read and compare published studies to explain what researchers found and what they still need to learn.",
-    "lastReviewed": "Last reviewed",
+    "lastReviewed": "Questions last reviewed:",
     "processTitle": "How we review the evidence",
     "processBody": "An internal AI tool helps us find and compare published studies. People on our team check the original studies before we propose updates to public research resources like DisMech.",
     "questionsTitle": "What we’ve learned",
@@ -51,7 +53,121 @@
       "open": "Still open",
       "notFound": "No evidence found in this search"
     },
-    "dismechLink": "Explore the MED13 research summary on DisMech"
+    "dismechLink": "Explore the MED13 research summary on DisMech",
+    "questions": {
+      "vision": {
+        "question": "Are all vision findings the same?",
+        "answer": "No. MED13 reports describe changes in the retina (the light-sensing layer of the eye) and in the optic nerve (which carries signals to the brain). These are separate findings.",
+        "sources": {
+          "cases": "Snijders Blok et al., 2018 · MED13 case series",
+          "case": "Harada et al., 2025 · MED13 case report"
+        }
+      },
+      "brain-cells": {
+        "question": "What do lab-grown brain cells tell us?",
+        "answer": "The CHOOSE study found changes in some early brain cells after disrupting MED13 in a lab model. That gives researchers a lead, but it doesn’t tell us what a person’s specific gene change does.",
+        "sources": {
+          "study": "Li et al., 2023 · CHOOSE study"
+        }
+      },
+      "medicine": {
+        "question": "Can we identify a medicine for MED13?",
+        "answer": "Not from this search. We’re not using a separate AI model called CellGemma to rank medicines because we didn’t find published evidence that its predictions work for MED13. Studies of MED13L, a different gene, don’t fill that gap.",
+        "sources": {
+          "cellGemma": "Wang et al., 2026 · CellGemma technical report",
+          "med13l": "Asadollahi et al., 2013 · study of MED13L, a separate gene"
+        }
+      },
+      "feeding-and-sleep": {
+        "question": "How common are feeding or sleep difficulties?",
+        "answer": "Both appear in published MED13 reports, but those reports don’t tell us how common either difficulty is or whether they tend to occur together.",
+        "sources": {
+          "feeding": "Yang et al., 2025 · feeding difficulties",
+          "sleep": "Snijders Blok et al., 2018 · sleep difficulties"
+        }
+      }
+    },
+    "decemberReport": {
+      "tag": "Progress report",
+      "title": "What we added to DisMech",
+      "intro": "A report of “vision problems” doesn’t tell a family which part of the eye was affected. We went back to the original studies to make details like that easier to find for vision, hearing and speech.",
+      "scope": "DisMech incorporated {{total}} contributions from our team: {{med13}} about MED13, {{related}} about other genes and {{technical}} technical updates. These are updates to the research record, not {{total}} new discoveries.",
+      "open": "Read the full report",
+      "close": "Close the report",
+      "report": "What changed and why it matters",
+      "highlights": {
+        "vision": {
+          "title": "Vision",
+          "body": "We separated findings about the optic nerve, the outer retina and the macula, the part of the retina responsible for central vision. Readers can now check which structure each study described.",
+          "studies": [
+            "Snijders Blok et al.",
+            "Harada et al."
+          ]
+        },
+        "hearing": {
+          "title": "Hearing",
+          "body": "In one case, scans showed a small left cochlea, the part of the inner ear that helps us hear. The left cochlear nerve was not visible. The images couldn’t tell whether the nerve was absent or very small.",
+          "studies": [
+            "Pinto Alberto et al."
+          ]
+        },
+        "speech": {
+          "title": "Speech",
+          "body": "In one study, 3 of 13 participants showed features consistent with speech apraxia, a difficulty planning the movements needed for speech. That count describes this group alone, not everyone with MED13 syndrome.",
+          "studies": [
+            "Snijders Blok et al."
+          ]
+        },
+        "models": {
+          "title": "Research models",
+          "body": "The CHOOSE study examined what happened when researchers disrupted MED13 in small, lab-grown models of human brain tissue called organoids. It didn’t establish how a specific person’s variant works or whether a treatment helps.",
+          "studies": [
+            "Li et al. · CHOOSE"
+          ]
+        }
+      },
+      "limits": "These contributions document published observations. They do not establish how common a finding is, prove what caused it or predict what will happen to an individual.",
+      "list": "All {{total}} contributions on GitHub",
+      "groups": {
+        "med13": "MED13",
+        "related": "Other genes: MED13L and MED12",
+        "technical": "Technical contributions"
+      },
+      "source": "Read the MED13 entry in DisMech",
+      "contributions": {
+        "19411": "CHOOSE organoid study and limits of laboratory evidence",
+        "19454": "Links to ProteomeXchange datasets across repositories",
+        "20282": "Optic nerve, retinal and macular findings distinguished",
+        "20314": "MED12, Hardikar syndrome: retinal findings and limits of frequency data",
+        "20316": "MED12, FG syndrome type 1: optic atrophy in one case",
+        "20377": "Feeding difficulties and sleep problems",
+        "20390": "Separate findings for the cochlea and cochlear nerve",
+        "20392": "Distinct cardiac findings in two echocardiography reports",
+        "20404": "Intestinal atresia in one case",
+        "20567": "MED13L: cyclin C and mitochondrial ATP in fibroblasts",
+        "20573": "Correction to ventricular RNA sequencing metadata (GSE298801)",
+        "20608": "An MRI finding resembling a cortical tuber",
+        "20628": "Hippocampal malrotation observed at autopsy",
+        "20630": "Distinct changes in the brain’s white matter",
+        "20647": "Trichorrhexis nodosa (a hair shaft condition)",
+        "20749": "MED13L: cleft upper lip in one case",
+        "20754": "Atypical folds in the parietal lobe in one case",
+        "20772": "Congenital nystagmus and astigmatism",
+        "20776": "Pulmonary artery dilation",
+        "20800": "Incomplete eyelid closure (lagophthalmos)",
+        "20808": "Pulmonary hypertension reported on a neonatal echocardiogram",
+        "20809": "Ventriculomegaly distinguished from hydrocephalus",
+        "20814": "Mild scoliosis in one case",
+        "20816": "Elevated blood lactate in one case",
+        "20822": "Precocious puberty in one case",
+        "20855": "Mild proximal muscle weakness in one case",
+        "20858": "Deviated nasal septum in one case",
+        "20862": "Chronic constipation in the original cohort",
+        "20871": "Broad nasal tip in two cases",
+        "20903": "Reported megacolon and limits of the evidence",
+        "20909": "Speech apraxia: what one study reported"
+      }
+    }
   },
   "sciencePage": {
     "backToScience": "Back to research projects",

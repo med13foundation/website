@@ -1,7 +1,9 @@
 {
   "nav": {
     "med13Syndrome": "¿Qué es el síndrome MED13?",
-    "autoresearch": "Avances en MED13 (en inglés)",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "autoresearch": "Avances en la investigación sobre MED13",
     "science": "Ciencia",
     "logo": "Fundación MED13",
     "about": "Quiénes Somos",
@@ -35,6 +37,138 @@
     "populationNote": "La actualización de noviembre de 2026 informa de más de 200 personas diagnosticadas en todo el mundo. Los diagnósticos conocidos no son una medida de prevalencia y subestiman considerablemente la población afectada.",
     "disclaimer": "Las características clínicas y las cifras de frecuencia ofrecen un panorama general, no una predicción para una persona concreta. La experiencia de cada persona puede ser distinta. Esta información educativa no sustituye el consejo de su profesional clínico."
   },
+  "autoresearchPage": {
+    "metaTitle": "Avances en la investigación sobre MED13 | Fundación MED13",
+    "metaDescription": "Conoce qué muestran los estudios publicados sobre el síndrome MED13, qué preguntas quedan abiertas y cómo revisamos la evidencia en la Fundación MED13.",
+    "eyebrow": "Ciencia para las familias",
+    "title": "Avances en la investigación sobre MED13",
+    "intro": "Puede ser difícil saber qué significa un estudio sobre MED13 para tu familia. Leemos y comparamos los estudios publicados para explicar qué encontraron los investigadores y qué queda por aprender.",
+    "lastReviewed": "Última revisión de estas preguntas:",
+    "processTitle": "Cómo revisamos la evidencia",
+    "processBody": "Una herramienta interna de IA nos ayuda a encontrar y comparar estudios publicados. Nuestro equipo revisa los estudios originales antes de proponer cambios en recursos públicos de investigación como DisMech.",
+    "questionsTitle": "Lo que hemos aprendido",
+    "status": {
+      "observed": "Observado en personas",
+      "lab": "Estudio de laboratorio",
+      "open": "Pregunta abierta",
+      "notFound": "Sin evidencia en esta búsqueda"
+    },
+    "dismechLink": "Consulta el resumen de la investigación sobre MED13 en DisMech",
+    "questions": {
+      "vision": {
+        "question": "¿Todos los hallazgos de la vista son iguales?",
+        "answer": "No. Los estudios sobre MED13 describen cambios en la retina (la capa del ojo que detecta la luz) y en el nervio óptico (que lleva señales al cerebro). Son hallazgos distintos.",
+        "sources": {
+          "cases": "Snijders Blok y cols., 2018 · Serie de casos de MED13",
+          "case": "Harada y cols., 2025 · Un caso de MED13"
+        }
+      },
+      "brain-cells": {
+        "question": "¿Qué nos enseñan las células cerebrales cultivadas en el laboratorio?",
+        "answer": "El estudio CHOOSE observó cambios en algunas células cerebrales en etapas tempranas del desarrollo al alterar MED13 en un modelo de laboratorio. Es una pista para la investigación, pero no explica el efecto de la variante genética de una persona en particular.",
+        "sources": {
+          "study": "Li y cols., 2023 · Estudio CHOOSE"
+        }
+      },
+      "medicine": {
+        "question": "¿Podemos identificar un medicamento para el síndrome MED13?",
+        "answer": "Esta búsqueda no nos permitió hacerlo. No usamos CellGemma, otro modelo de IA, para priorizar medicamentos porque no encontramos estudios publicados que demuestren que sus predicciones sean fiables para MED13. Los estudios sobre MED13L, un gen distinto, no resuelven esa duda.",
+        "sources": {
+          "cellGemma": "Wang y cols., 2026 · Informe técnico de CellGemma",
+          "med13l": "Asadollahi y cols., 2013 · Estudio sobre MED13L, un gen diferente"
+        }
+      },
+      "feeding-and-sleep": {
+        "question": "¿Qué tan frecuentes son las dificultades de alimentación o de sueño?",
+        "answer": "Se han descrito ambas en estudios publicados sobre MED13, pero esos estudios no nos dicen con qué frecuencia aparece cada una ni si suelen presentarse juntas.",
+        "sources": {
+          "feeding": "Yang y cols., 2025 · Dificultades de alimentación",
+          "sleep": "Snijders Blok y cols., 2018 · Dificultades de sueño"
+        }
+      }
+    },
+    "decemberReport": {
+      "tag": "Informe de avances",
+      "title": "Lo que aportamos a DisMech",
+      "intro": "Leer «problemas de visión» no le dice a una familia qué parte del ojo estaba afectada. Volvimos a los estudios originales para que sea más fácil encontrar detalles como ese sobre la visión, la audición y el habla.",
+      "scope": "DisMech incorporó {{total}} aportes de nuestro equipo: {{med13}} sobre MED13, {{related}} sobre otros genes y {{technical}} mejoras técnicas. Son actualizaciones de la información publicada, no {{total}} descubrimientos nuevos.",
+      "open": "Leer el informe completo",
+      "close": "Cerrar el informe",
+      "report": "Qué cambió y por qué importa",
+      "highlights": {
+        "vision": {
+          "title": "Visión",
+          "body": "Separamos los hallazgos del nervio óptico, la parte externa de la retina y la mácula, la zona de la retina que nos permite ver de frente con detalle. Ahora se puede comprobar qué estructura describió cada estudio.",
+          "studies": [
+            "Snijders Blok y cols.",
+            "Harada y cols."
+          ]
+        },
+        "hearing": {
+          "title": "Audición",
+          "body": "En un caso, las imágenes mostraron que la cóclea izquierda, una parte del oído interno que nos permite oír, era pequeña. No se veía el nervio coclear izquierdo. Las imágenes no permitían saber si el nervio estaba ausente o era muy pequeño.",
+          "studies": [
+            "Pinto Alberto y cols."
+          ]
+        },
+        "speech": {
+          "title": "Habla",
+          "body": "En un estudio, 3 de 13 participantes mostraron rasgos compatibles con apraxia del habla, una dificultad para planificar los movimientos necesarios para hablar. La cifra describe solo a ese grupo, no a todas las personas con síndrome MED13.",
+          "studies": [
+            "Snijders Blok y cols."
+          ]
+        },
+        "models": {
+          "title": "Modelos de investigación",
+          "body": "El estudio CHOOSE examinó qué sucedía al alterar MED13 en organoides, pequeños modelos de tejido cerebral humano cultivados en el laboratorio. No demostró cómo actúa la variante de una persona en particular ni si un tratamiento funciona.",
+          "studies": [
+            "Li y cols. · CHOOSE"
+          ]
+        }
+      },
+      "limits": "Estos aportes documentan observaciones ya publicadas. No establecen qué tan frecuente es un hallazgo, qué lo causó ni qué le ocurrirá a una persona en particular.",
+      "list": "Los {{total}} aportes en GitHub",
+      "groups": {
+        "med13": "MED13",
+        "related": "Otros genes: MED13L y MED12",
+        "technical": "Aportes técnicos"
+      },
+      "source": "Consultar la ficha de MED13 en DisMech",
+      "contributions": {
+        "19411": "Estudio CHOOSE con organoides y límites de la evidencia de laboratorio",
+        "19454": "Enlaces a datos de ProteomeXchange en distintos repositorios",
+        "20282": "Distinción entre hallazgos del nervio óptico, la retina y la mácula",
+        "20314": "MED12, síndrome de Hardikar: hallazgos en la retina y límites de los datos de frecuencia",
+        "20316": "MED12, síndrome FG tipo 1: atrofia óptica en un caso",
+        "20377": "Dificultades de alimentación y problemas de sueño",
+        "20390": "Hallazgos distintos en la cóclea y el nervio coclear",
+        "20392": "Hallazgos cardíacos distintos en dos informes de ecocardiografía",
+        "20404": "Atresia intestinal en un caso",
+        "20567": "MED13L: ciclina C y ATP mitocondrial en fibroblastos",
+        "20573": "Corrección de metadatos de secuenciación de ARN ventricular (GSE298801)",
+        "20608": "Hallazgo en una resonancia magnética parecido a un túber cortical",
+        "20628": "Malrotación del hipocampo observada en una autopsia",
+        "20630": "Distintos cambios en la sustancia blanca del cerebro",
+        "20647": "Tricorrexis nodosa (una alteración del tallo del pelo)",
+        "20749": "MED13L: labio superior hendido en un caso",
+        "20754": "Pliegues atípicos en el lóbulo parietal en un caso",
+        "20772": "Nistagmo congénito y astigmatismo",
+        "20776": "Dilatación de la arteria pulmonar",
+        "20800": "Cierre incompleto de los párpados (lagoftalmos)",
+        "20808": "Hipertensión pulmonar descrita en un ecocardiograma neonatal",
+        "20809": "Distinción entre ventriculomegalia e hidrocefalia",
+        "20814": "Escoliosis leve en un caso",
+        "20816": "Lactato elevado en la sangre en un caso",
+        "20822": "Pubertad precoz en un caso",
+        "20855": "Debilidad muscular proximal leve en un caso",
+        "20858": "Desviación del tabique nasal en un caso",
+        "20862": "Estreñimiento crónico en el grupo original",
+        "20871": "Punta nasal ancha en dos casos",
+        "20903": "Megacolon descrito y límites de la evidencia",
+        "20909": "Apraxia del habla: lo que se observó en un estudio"
+      }
+    }
+  },
   "sciencePage": {
     "backToScience": "Volver a los proyectos de investigación",
     "basicsCardDescription": "Empieza con una explicación sencilla, datos clave y videos sobre el síndrome MED13.",
@@ -52,7 +186,7 @@
         "status": "Avances disponibles",
         "title": "DisMech",
         "description": "Revisamos estudios publicados para que las familias y los investigadores encuentren más fácilmente los hallazgos sobre MED13.",
-        "link": "Leer los avances de DisMech (en inglés)"
+        "link": "Leer los avances de DisMech"
       },
       "history": {
         "status": "Resultados disponibles",
@@ -71,7 +205,7 @@
     "dismechBody": "Lo que sabemos sobre el síndrome MED13 está repartido entre muchos artículos. DisMech es un recurso gratuito de Monarch Initiative que reúne esos hallazgos y los enlaza con los estudios originales.",
     "dismechProcess": "En la Fundación MED13 usamos una herramienta interna de IA para encontrar estudios e identificar detalles que vale la pena revisar. Leemos los artículos originales antes de proponer cambios a la ficha de MED13.",
     "dismechSupport": "Anthropic apoya nuestra investigación con créditos de Claude de su programa AI for Science. Colaboramos con Monarch Initiative y TISLab para mejorar cómo se documentan MED13 y otros trastornos relacionados en DisMech.",
-    "dismechResearchLink": "Ver las preguntas que hemos explorado (en inglés)",
+    "dismechResearchLink": "Ver las preguntas que hemos explorado",
     "dismechEntryLink": "Abrir la ficha de MED13 en DisMech",
     "dismechStoryLink": "Leer el artículo de Amy sobre la colaboración",
     "dismechProgramLink": "Conocer el programa AI for Science de Anthropic",

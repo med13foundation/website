@@ -9,6 +9,7 @@
     "start": "NODE_ENV=production node dist/index.js",
     "check": "tsc",
     "test:fundraising": "esbuild scripts/fundraising.test.tsx --bundle --platform=node --format=esm --packages=external --jsx=automatic --alias:@=./client/src --alias:@assets=./attached_assets --loader:.png=dataurl --loader:.jpg=dataurl --loader:.jpeg=dataurl --loader:.webp=dataurl --loader:.svg=dataurl --outfile=generated-artifacts/fundraising.test.mjs && node generated-artifacts/fundraising.test.mjs",
+    "test:research-updates": "esbuild scripts/research-updates.test.tsx --bundle --platform=node --format=esm --packages=external --jsx=automatic --alias:@=./client/src --alias:@shared=./shared --alias:@assets=./attached_assets --loader:.png=dataurl --loader:.jpg=dataurl --loader:.jpeg=dataurl --loader:.webp=dataurl --loader:.svg=dataurl --outfile=generated-artifacts/research-updates.test.mjs && node generated-artifacts/research-updates.test.mjs",
     "db:push": "drizzle-kit push"
   },
   "dependencies": {
