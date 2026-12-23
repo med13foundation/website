@@ -28,7 +28,7 @@ import { Card, CardContent } from "@/components/ui/card";
 const RECEPTION_PHOTOS_URL = "https://www.snappr.com/gallery/ee22d0eb-aeae-44b2-b78a-e8969fa28ea5";
 const VIDEOS_PLAYLIST_URL = "https://www.youtube.com/playlist?list=PLX3noV43DLI0";
 
-const MEETING_PHOTOS = [
+const DAYTIME_MEETUP_PHOTOS = [
   { src: "/images/denver-meetup/meetup-group-backdrop.webp", key: "meetupGroupBackdrop" },
   { src: "/images/denver-meetup/ricardo-drug-repurposing.webp", key: "ricardoDrugRepurposing" },
   { src: "/images/denver-meetup/nicolo-eeg-biomarker.webp", key: "nicoloEegBiomarker" },
@@ -42,12 +42,21 @@ const MEETING_PHOTOS = [
   { src: "/images/denver-meetup/families-table-conversation.webp", key: "familiesTableConversation" },
   { src: "/images/denver-meetup/family-table-moment.webp", key: "familyTableMoment" },
   { src: "/images/denver-meetup/family-table-portrait.webp", key: "familyTablePortrait" },
+] as const;
+
+const LUCKY_STRIKE_PHOTOS = [
   { src: "/images/denver-meetup/lucky-strike-conversation.webp", key: "luckyStrikeConversation" },
   { src: "/images/denver-meetup/lucky-strike-dinner.webp", key: "luckyStrikeDinner" },
   { src: "/images/denver-meetup/lucky-strike-group.webp", key: "luckyStrikeGroup" },
 ] as const;
 
-const HERO_PREVIEW_INDICES = [0, 1, 15] as const;
+const RECEPTION_PREVIEW_PHOTOS = [
+  { src: "/images/denver-meetup/group-photo.webp", altKey: "photoGroupAlt" },
+  { src: "/images/denver-meetup/family-portrait.webp", altKey: "photoFamilyAlt" },
+  { src: "/images/denver-meetup/reception-music.webp", altKey: "photoMusicAlt" },
+] as const;
+
+type GalleryTab = "meetup" | "luckyStrike" | "reception";
 
 const AES_URL = "https://aesnet.org/AES-annual-meeting";
 const COMBINEDBRAIN_URL = "https://combinedbrain.org/";
@@ -133,7 +142,10 @@ const SLIDE_DECKS = [
 
 export default function DenverMiniMeetup() {
   const { t } = useTranslation();
+  const [activeGallery, setActiveGallery] = useState<GalleryTab>("meetup");
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
+
+  const currentGalleryPhotos = activeGallery === "luckyStrike" ? LUCKY_STRIKE_PHOTOS : DAYTIME_MEETUP_PHOTOS;
 
   useEffect(() => {
     document.title = t("denverMeetup.metaTitle");
@@ -161,18 +173,19 @@ export default function DenverMiniMeetup() {
 
   useEffect(() => {
     if (activePhotoIndex === null) return;
+    const total = currentGalleryPhotos.length;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setActivePhotoIndex(null);
       } else if (event.key === "ArrowRight") {
-        setActivePhotoIndex((prev) => (prev === null ? null : (prev + 1) % MEETING_PHOTOS.length));
+        setActivePhotoIndex((prev) => (prev === null ? null : (prev + 1) % total));
       } else if (event.key === "ArrowLeft") {
-        setActivePhotoIndex((prev) => (prev === null ? null : (prev - 1 + MEETING_PHOTOS.length) % MEETING_PHOTOS.length));
+        setActivePhotoIndex((prev) => (prev === null ? null : (prev - 1 + total) % total));
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activePhotoIndex]);
+  }, [activePhotoIndex, currentGalleryPhotos.length]);
 
   const agenda = [
     ["agenda1Time", "agenda1Title", "agenda1Body"],
@@ -190,7 +203,7 @@ export default function DenverMiniMeetup() {
   ] as const;
   const speakers = ["megan", "maria", "nicolo", "katie", "kelly", "amy", "ricardo", "vanessa", "lindsay", "sarah"] as const;
 
-  const activePhoto = activePhotoIndex !== null ? MEETING_PHOTOS[activePhotoIndex] : null;
+  const activePhoto = activePhotoIndex !== null ? currentGalleryPhotos[activePhotoIndex] ?? null : null;
 
   return (
     <div className="min-h-screen bg-background">
@@ -223,6 +236,26 @@ export default function DenverMiniMeetup() {
               <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/75">
                 {t("denverMeetup.thankYouFollowup")}
               </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button asChild>
+                  <a href="#photos" data-testid="link-denver-photos">
+                    <Camera className="mr-2 h-4 w-4" aria-hidden="true" />
+                    {t("denverMeetup.heroJumpPhotos")}
+                  </a>
+                </Button>
+                <Button variant="outline" asChild>
+                  <a href="#videos" data-testid="link-denver-youtube-hero">
+                    <Video className="mr-2 h-4 w-4" aria-hidden="true" />
+                    {t("denverMeetup.videoTitle")}
+                  </a>
+                </Button>
+                <Button variant="outline" asChild>
+                  <a href="#agenda" data-testid="link-denver-jump-slides">
+                    <FileText className="mr-2 h-4 w-4" aria-hidden="true" />
+                    {t("denverMeetup.jumpToSlides")}
+                  </a>
+                </Button>
+              </div>
             </div>
 
             <div className="mx-auto flex w-full max-w-md flex-col items-center justify-center gap-8 p-6 sm:p-8">
@@ -261,81 +294,142 @@ export default function DenverMiniMeetup() {
               </div>
             </div>
           </div>
+        </section>
 
-          <div className="relative mx-auto mt-10 grid max-w-6xl gap-5 lg:grid-cols-[1.65fr_0.85fr]">
-            <div
-              className="flex flex-col justify-between rounded-2xl bg-primary p-6 text-primary-foreground sm:p-7"
-              data-testid="card-denver-photos"
-            >
+        <section
+          id="photos"
+          aria-labelledby="denver-photos-title"
+          className="scroll-mt-24 px-4 py-14 sm:px-6 sm:py-16"
+          data-testid="section-denver-photo-gallery"
+        >
+          <div className="mx-auto max-w-6xl">
+            <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <Camera className="h-6 w-6 text-primary-foreground" aria-hidden="true" />
-                    <h2 className="font-heading text-2xl font-bold">{t("denverMeetup.photosTitle")}</h2>
-                  </div>
-                  <Button variant="secondary" size="sm" className="hidden sm:inline-flex" asChild>
-                    <a href="#photos" data-testid="link-denver-photos">
-                      {t("denverMeetup.photosButton", { count: MEETING_PHOTOS.length })}
-                    </a>
-                  </Button>
-                </div>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-primary-foreground/85">{t("denverMeetup.photosBody", { count: MEETING_PHOTOS.length })}</p>
-                <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3" data-testid="denver-photo-previews">
-                  {HERO_PREVIEW_INDICES.map((photoIndex, index) => {
-                    const photo = MEETING_PHOTOS[photoIndex];
-                    return (
-                      <button
-                        key={photo.src}
-                        type="button"
-                        onClick={() => setActivePhotoIndex(photoIndex)}
-                        className={`group overflow-hidden rounded-xl bg-primary-foreground/10 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground ${index === 0 ? "col-span-2 sm:col-span-1" : ""}`}
-                        aria-label={t(`denverMeetup.galleryPhotos.${photo.key}`)}
-                      >
-                        <img
-                          src={photo.src}
-                          alt={t(`denverMeetup.galleryPhotos.${photo.key}`)}
-                          className="aspect-[4/3] w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
-                        />
-                      </button>
-                    );
-                  })}
-                </div>
+                <p className="text-sm font-semibold uppercase tracking-[0.16em] text-secondary">
+                  {t("denverMeetup.photosSectionEyebrow")}
+                </p>
+                <h2 id="denver-photos-title" className="mt-2 font-heading text-3xl font-bold text-primary sm:text-4xl">
+                  {t("denverMeetup.photosSectionTitle")}
+                </h2>
+                <p className="mt-2 max-w-3xl text-muted-foreground">
+                  {t("denverMeetup.photosSectionIntro")}
+                </p>
               </div>
-              <Button variant="secondary" className="mt-5 w-full sm:hidden" asChild>
-                <a href="#photos">
-                  {t("denverMeetup.photosButton", { count: MEETING_PHOTOS.length })}
-                </a>
+              {activeGallery !== "reception" && (
+                <p className="text-sm font-medium text-primary/80" data-testid="text-denver-photo-credit">
+                  {t("denverMeetup.photoCredit")}
+                </p>
+              )}
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label={t("denverMeetup.photosSectionTitle")}>
+              <Button
+                type="button"
+                role="tab"
+                aria-selected={activeGallery === "meetup"}
+                variant={activeGallery === "meetup" ? "default" : "outline"}
+                onClick={() => {
+                  setActiveGallery("meetup");
+                  setActivePhotoIndex(null);
+                }}
+                data-testid="tab-denver-gallery-meetup"
+              >
+                {t("denverMeetup.galleryTabs.meetup", { count: DAYTIME_MEETUP_PHOTOS.length })}
+              </Button>
+              <Button
+                type="button"
+                role="tab"
+                aria-selected={activeGallery === "luckyStrike"}
+                variant={activeGallery === "luckyStrike" ? "default" : "outline"}
+                onClick={() => {
+                  setActiveGallery("luckyStrike");
+                  setActivePhotoIndex(null);
+                }}
+                data-testid="tab-denver-gallery-lucky-strike"
+              >
+                {t("denverMeetup.galleryTabs.luckyStrike", { count: LUCKY_STRIKE_PHOTOS.length })}
+              </Button>
+              <Button
+                type="button"
+                role="tab"
+                aria-selected={activeGallery === "reception"}
+                variant={activeGallery === "reception" ? "default" : "outline"}
+                onClick={() => {
+                  setActiveGallery("reception");
+                  setActivePhotoIndex(null);
+                }}
+                data-testid="tab-denver-gallery-reception"
+              >
+                {t("denverMeetup.galleryTabs.reception")}
               </Button>
             </div>
 
-            <div
-              className="flex flex-col justify-between rounded-2xl border border-primary/15 bg-card p-6 sm:p-7"
-              data-testid="card-denver-videos"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <Video className="h-6 w-6 text-primary" aria-hidden="true" />
-                  <Badge variant="secondary">{t("denverMeetup.videoBadge")}</Badge>
+            {activeGallery === "reception" ? (
+              <div className="mt-6 rounded-2xl border border-primary/15 bg-card p-6 sm:p-8" data-testid="panel-denver-gallery-reception">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <h3 className="font-heading text-2xl font-bold text-primary">{t("denverMeetup.receptionTitle")}</h3>
+                    <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                      {t("denverMeetup.receptionRecap")}
+                    </p>
+                  </div>
+                  <Button asChild>
+                    <a href={RECEPTION_PHOTOS_URL} target="_blank" rel="noopener noreferrer" data-testid="link-denver-reception-gallery">
+                      <Camera className="mr-2 h-4 w-4" aria-hidden="true" />
+                      {t("denverMeetup.receptionPhotosLink")}
+                      <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </Button>
                 </div>
-                <h2 className="mt-3 font-heading text-2xl font-bold text-primary">{t("denverMeetup.videoTitle")}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("denverMeetup.videoBody")}</p>
+                <div className="mt-6 grid gap-4 sm:grid-cols-3">
+                  {RECEPTION_PREVIEW_PHOTOS.map((photo) => (
+                    <a
+                      key={photo.src}
+                      href={RECEPTION_PHOTOS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group overflow-hidden rounded-xl border border-primary/10 bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    >
+                      <img
+                        src={photo.src}
+                        alt={t(`denverMeetup.${photo.altKey}`)}
+                        loading="lazy"
+                        className="aspect-[4/3] w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </a>
+                  ))}
+                </div>
               </div>
-              <div className="mt-5 flex flex-wrap gap-2.5">
-                <Button className="w-full sm:w-auto" asChild>
-                  <a href={VIDEOS_PLAYLIST_URL} target="_blank" rel="noopener noreferrer" data-testid="link-denver-youtube-hero">
-                    <Play className="mr-2 h-4 w-4 fill-current" aria-hidden="true" />
-                    {t("denverMeetup.videoButton")}
-                    <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
-                  </a>
-                </Button>
-                <Button variant="outline" className="w-full sm:w-auto" asChild>
-                  <a href="#agenda" data-testid="link-denver-jump-slides">
-                    <FileText className="mr-2 h-4 w-4" aria-hidden="true" />
-                    {t("denverMeetup.jumpToSlides")}
-                  </a>
-                </Button>
+            ) : (
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {currentGalleryPhotos.map((photo, index) => {
+                  const photoAlt = t(
+                    activeGallery === "luckyStrike"
+                      ? "denverMeetup.luckyStrikePhotoAlt"
+                      : "denverMeetup.meetupPhotoAlt",
+                    { number: index + 1 },
+                  );
+                  return (
+                    <button
+                      key={photo.src}
+                      type="button"
+                      onClick={() => setActivePhotoIndex(index)}
+                      className="group overflow-hidden rounded-2xl border border-primary/10 bg-muted transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      data-testid={`denver-gallery-photo-${index}`}
+                    >
+                      <div className="aspect-[4/3] overflow-hidden">
+                        <img
+                          src={photo.src}
+                          alt={photoAlt}
+                          loading="lazy"
+                          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
-            </div>
+            )}
           </div>
         </section>
 
@@ -400,56 +494,6 @@ export default function DenverMiniMeetup() {
                 </span>
               </span>
             </a>
-          </div>
-        </section>
-
-        <section
-          id="photos"
-          aria-labelledby="denver-photos-title"
-          className="scroll-mt-24 px-4 py-14 sm:px-6 sm:py-16"
-          data-testid="section-denver-photo-gallery"
-        >
-          <div className="mx-auto max-w-6xl">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.16em] text-secondary">
-                  {t("denverMeetup.photosSectionEyebrow")}
-                </p>
-                <h2 id="denver-photos-title" className="mt-2 font-heading text-3xl font-bold text-primary sm:text-4xl">
-                  {t("denverMeetup.photosSectionTitle")}
-                </h2>
-                <p className="mt-2 max-w-3xl text-muted-foreground">
-                  {t("denverMeetup.photosSectionIntro")}
-                </p>
-              </div>
-              <p className="text-sm font-medium text-primary/80" data-testid="text-denver-photo-credit">
-                {t("denverMeetup.photoCredit")}
-              </p>
-            </div>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {MEETING_PHOTOS.map((photo, index) => (
-                <button
-                  key={photo.src}
-                  type="button"
-                  onClick={() => setActivePhotoIndex(index)}
-                  className="group overflow-hidden rounded-2xl border border-primary/10 bg-card text-left transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  data-testid={`denver-gallery-photo-${index}`}
-                >
-                  <div className="aspect-[4/3] overflow-hidden bg-muted">
-                    <img
-                      src={photo.src}
-                      alt={t(`denverMeetup.galleryPhotos.${photo.key}`)}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </div>
-                  <p className="px-4 py-3 text-sm leading-snug text-foreground/85">
-                    {t(`denverMeetup.galleryPhotos.${photo.key}`)}
-                  </p>
-                </button>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -623,7 +667,12 @@ export default function DenverMiniMeetup() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={t(`denverMeetup.galleryPhotos.${activePhoto.key}`)}
+          aria-label={t(
+            activeGallery === "luckyStrike"
+              ? "denverMeetup.luckyStrikePhotoAlt"
+              : "denverMeetup.meetupPhotoAlt",
+            { number: activePhotoIndex + 1 },
+          )}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
           onClick={() => setActivePhotoIndex(null)}
           data-testid="denver-photo-lightbox"
@@ -644,7 +693,7 @@ export default function DenverMiniMeetup() {
             <div className="relative flex w-full items-center justify-center">
               <button
                 type="button"
-                onClick={() => setActivePhotoIndex((activePhotoIndex - 1 + MEETING_PHOTOS.length) % MEETING_PHOTOS.length)}
+                onClick={() => setActivePhotoIndex((activePhotoIndex - 1 + currentGalleryPhotos.length) % currentGalleryPhotos.length)}
                 aria-label={t("denverMeetup.lightboxPrev")}
                 className="mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:mr-4"
               >
@@ -653,13 +702,18 @@ export default function DenverMiniMeetup() {
 
               <img
                 src={activePhoto.src}
-                alt={t(`denverMeetup.galleryPhotos.${activePhoto.key}`)}
-                className="max-h-[76vh] w-auto max-w-[calc(100%-6rem)] rounded-xl object-contain"
+                alt={t(
+                  activeGallery === "luckyStrike"
+                    ? "denverMeetup.luckyStrikePhotoAlt"
+                    : "denverMeetup.meetupPhotoAlt",
+                  { number: activePhotoIndex + 1 },
+                )}
+                className="max-h-[78vh] w-auto max-w-[calc(100%-6rem)] rounded-xl object-contain"
               />
 
               <button
                 type="button"
-                onClick={() => setActivePhotoIndex((activePhotoIndex + 1) % MEETING_PHOTOS.length)}
+                onClick={() => setActivePhotoIndex((activePhotoIndex + 1) % currentGalleryPhotos.length)}
                 aria-label={t("denverMeetup.lightboxNext")}
                 className="ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:ml-4"
               >
@@ -668,11 +722,8 @@ export default function DenverMiniMeetup() {
             </div>
 
             <div className="mt-4 max-w-2xl text-center text-white">
-              <p className="text-sm font-medium sm:text-base">
-                {t(`denverMeetup.galleryPhotos.${activePhoto.key}`)}
-              </p>
-              <p className="mt-1 text-xs text-white/75">
-                {activePhotoIndex + 1} / {MEETING_PHOTOS.length} · {t("denverMeetup.photoCredit")}
+              <p className="text-xs text-white/80 sm:text-sm">
+                {activePhotoIndex + 1} / {currentGalleryPhotos.length} · {t("denverMeetup.photoCredit")}
               </p>
             </div>
           </div>
