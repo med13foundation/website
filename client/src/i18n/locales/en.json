@@ -845,15 +845,15 @@
     "thankYouFollowup": "Event photos, recorded talks on YouTube, and presentation slides are all ready to explore below.",
     "photosTitle": "Meeting photo gallery",
     "photosBody": "Browse {{count}} moments from the Mini MEDopathies Family Meetup and evening gathering in Denver. Photography by Starseed Kind Media.",
-    "photosButton": "Browse all {{count}} photos",
+    "photosButton": "View Photo Gallery",
     "heroJumpPhotos": "Photo galleries",
-    "photosSectionEyebrow": "Three Denver galleries",
+    "photosSectionEyebrow": "Denver photos",
     "photosSectionTitle": "Event photo galleries",
-    "photosSectionIntro": "Choose a gallery below to browse photos from the daytime meetup, the Lucky Strike evening gathering, or The Rare Reception.",
+    "photosSectionIntro": "Explore photos from The Rare Reception and partner organizations, or switch tabs to browse our Mini MEDopathies Family Meetup photos.",
+    "sharedGalleryCaption": "Browse photos from the Mini MEDopathies Family Meetup, The Rare Reception, and other participating patient advocacy groups.",
     "galleryTabs": {
-      "meetup": "Daytime Meetup ({{count}})",
-      "luckyStrike": "Lucky Strike Evening ({{count}})",
-      "reception": "The Rare Reception"
+      "shared": "Shared Event & Rare Reception Gallery",
+      "meetup": "Mini MEDopathies Photos ({{count}})"
     },
     "photoCredit": "Photography by Starseed Kind Media.",
     "lightboxClose": "Close photo viewer",

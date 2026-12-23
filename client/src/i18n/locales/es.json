@@ -845,15 +845,15 @@
     "thankYouFollowup": "Las fotos del evento, las charlas grabadas en YouTube y las presentaciones ya están disponibles a continuación.",
     "photosTitle": "Galería de fotos del encuentro",
     "photosBody": "Explora {{count}} momentos del Mini Encuentro Familiar MEDopathies y la reunión nocturna en Denver. Fotografía de Starseed Kind Media.",
-    "photosButton": "Ver las {{count}} fotos",
+    "photosButton": "Ver galería de fotos",
     "heroJumpPhotos": "Galerías de fotos",
-    "photosSectionEyebrow": "Tres galerías de Denver",
+    "photosSectionEyebrow": "Fotos de Denver",
     "photosSectionTitle": "Galerías de fotos del evento",
-    "photosSectionIntro": "Elige una galería a continuación para ver las fotos del encuentro diurno, la reunión nocturna en Lucky Strike o The Rare Reception.",
+    "photosSectionIntro": "Explora las fotos de The Rare Reception y otras organizaciones participantes, o cambia de pestaña para ver las fotos de nuestro Mini Encuentro Familiar MEDopathies.",
+    "sharedGalleryCaption": "Explora las fotos del Mini Encuentro Familiar MEDopathies, The Rare Reception y otras organizaciones participantes de apoyo a pacientes.",
     "galleryTabs": {
-      "meetup": "Encuentro diurno ({{count}})",
-      "luckyStrike": "Noche en Lucky Strike ({{count}})",
-      "reception": "The Rare Reception"
+      "shared": "Galería compartida y Rare Reception",
+      "meetup": "Fotos del Mini Encuentro MEDopathies ({{count}})"
     },
     "photoCredit": "Fotografía de Starseed Kind Media.",
     "lightboxClose": "Cerrar visor de fotos",
