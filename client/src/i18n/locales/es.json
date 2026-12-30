@@ -220,116 +220,71 @@
     "factsLink": "MED13 en resumen",
     "recordingsLink": "Grabaciones del simposio",
     "findingsLink": "Hallazgos del estudio",
-    "findingsTitle": "Lo que muestran los datos de nuestro estudio de historia natural hasta ahora",
-    "studyDataSchedule": "Datos del registro: diciembre de 2026 · Actualización trimestral · Próxima actualización prevista: febrero de 2027",
-    "findingsIntro": "Quienes cuidan a las personas que participan en el estudio de historia natural de MED13 indicaron que había dificultades o diferencias en 16 de los 19 sistemas del cuerpo. Las cifras corresponden a los datos del registro de diciembre de 2026.",
-    "findingsLimitations": "Como el síndrome MED13 es poco frecuente, los grupos son pequeños. Cuando un grupo tiene menos de 20 personas, mostramos cuántas hay en cada categoría en lugar de dar porcentajes. Compartimos los resultados aunque no sean los esperados.",
-    "enrollAction": "Inscribirse o conocer más",
+    "findingsTitle": "17 personas ya participan en el estudio de MED13",
+    "studyDataSchedule": "Datos al 23 de diciembre de 2026 · Próxima actualización prevista: febrero de 2027",
+    "findingsIntro": "En mayo eran 5. Gracias a cada familia que se inscribió, respondió una encuesta o compartió un informe. Esto es lo que han construido juntas hasta ahora.",
     "matrixAction": "Solicitar acceso a MATRIX",
-    "enrollNote": "Al registrarse en MATRIX, seleccione MED13 como grupo de defensa del paciente (PAG) asociado. Solicitar acceso no implica inscripción automática; revise la información del estudio y el proceso de consentimiento.",
     "nh": {
+      "growthLabel": "Personas inscritas en 2026, por mes",
+      "months": {
+        "may": "Mayo",
+        "august": "Agosto",
+        "november": "Noviembre",
+        "december": "Diciembre"
+      },
       "headlineLabel": "El estudio en cifras",
       "kpi": {
-        "enrolled": "personas inscritas",
-        "families": "familias en cuatro continentes",
-        "screener": "completaron el cuestionario inicial sobre los sistemas del cuerpo",
-        "variant": "tienen una variante de MED13 revisada",
-        "scored": "tienen al menos una evaluación con puntuación"
+        "families": "familias participantes, que viven en 8 países",
+        "screener": "personas cuidadoras completaron la encuesta de Salud y Desarrollo",
+        "surveys": "encuestas y formularios del estudio completados",
+        "reports": "personas tienen un informe genético guardado en el estudio"
       },
-      "bodyTitle": "Salud y desarrollo: lo que reportaron quienes cuidan a los participantes",
-      "bodyIntro": "Cada barra corresponde a una pregunta de la encuesta. La sección de color sólido muestra las respuestas «Sí», la sección con líneas diagonales muestra las respuestas «No estoy seguro/a» y el resto de la barra corresponde a «No». El total de cada barra es el número de personas cuidadoras que respondieron esa pregunta. Mostramos el número de respuestas, no porcentajes, porque todos los grupos tienen menos de 20 personas.",
-      "legendLabel": "Cómo leer las barras",
-      "legendYes": "Sí",
-      "legendUnsure": "No estoy seguro/a",
-      "legendNo": "No",
-      "panels": {
-        "development": "Desarrollo",
-        "brain": "Cerebro, nervios y sentidos",
-        "growth": "Crecimiento, nacimiento y digestión",
-        "other": "Otros sistemas del cuerpo"
-      },
-      "rows": {
-        "cognitive": "Retraso cognitivo",
-        "speech": "Retraso del habla o del lenguaje",
-        "motor": "Retraso motor",
-        "autism": "Conducta o salud mental",
-        "brainNerves": "Cerebro y nervios",
-        "lowTone": "Músculos",
-        "eyes": "Ojos o visión",
-        "hearing": "Oídos, nariz y garganta",
-        "seizures": "Convulsiones",
-        "growth": "Crecimiento",
-        "constipation": "Sistema digestivo",
-        "labor": "Trabajo de parto y nacimiento",
-        "facial": "Cabeza, cara y cuello",
-        "teeth": "Dientes y boca",
-        "bones": "Huesos o extremidades",
-        "lungs": "Pulmones y respiración",
-        "heart": "Corazón y vasos sanguíneos",
-        "skin": "Piel",
-        "immune": "Sistema inmunitario",
-        "kidneys": "Riñones, vejiga y genitales",
-        "hormones": "Hormonas",
-        "blood": "Sangre",
-        "cancer": "Cáncer o tumor"
-      },
-      "rowCount": "{{yes}} de {{n}}",
-      "rowUnsure": "+{{unsure}} con duda",
-      "bodyNote": "Los datos sobre los sistemas del cuerpo provienen del cuestionario inicial: las 11 personas cuidadoras que lo completaron respondieron todas las preguntas. Los de convulsiones provienen del formulario de epilepsia (6 personas cuidadoras). Para el desarrollo cognitivo, del habla o motor (6 o 7 personas), se registró un retraso si la puntuación en Vineland-3 fue inferior a 70, si no se alcanzó un hito de los CDC con un retraso de 12 meses o más, o si una persona cuidadora informó un retraso. Son observaciones, no diagnósticos, y una persona puede aparecer en más de una fila. Los recuentos no se limitan a las personas con un resultado genético revisado. Simons Searchlight solo cuenta a quienes tienen una variante patogénica o probablemente patogénica y no tienen variantes adicionales.",
-      "stepsTitle": "Cómo participar y cuántas personas han completado cada paso",
-      "stepsIntro": "El estudio se realiza en el registro Matrix de COMBINEDBrain. El número debajo de cada paso muestra cuántas personas lo han completado. Si ordenamos a los participantes por el porcentaje de encuestas asignadas que completaron, el valor central (la mediana) es del 18%.",
-      "steps": {
-        "enroll": {
-          "title": "Solicitar acceso e inscribirse",
-          "body": "En Matrix, seleccione MED13 en el campo «Patient Advocacy Group (PAG)», que corresponde a la organización de apoyo a pacientes y familias.",
-          "count": "personas inscritas"
+      "bodyTitle": "Lo que nos cuentan las personas cuidadoras",
+      "bodyIntro": "La encuesta de Salud y Desarrollo pregunta si su ser querido ha tenido problemas en 19 áreas de salud. Estas son las respuestas de 12 personas cuidadoras. Mostramos rangos para que no se pueda identificar la respuesta de ninguna familia.",
+      "bands": {
+        "most": {
+          "title": "Casi todas las personas cuidadoras",
+          "areas": "Cerebro y sistema nervioso",
+          "range": "Al menos 10 de 12 respondieron que sí"
         },
-        "consent": {
-          "title": "Dar el consentimiento",
-          "body": "Revise la información del estudio y dé su consentimiento en Matrix.",
-          "count": "con registro de consentimiento"
+        "half": {
+          "title": "Cerca de la mitad",
+          "areas": "Conducta o salud mental, músculos, digestión, crecimiento, y ojos y visión",
+          "range": "En cada área, entre 5 y 7 de 12 respondieron que sí"
         },
-        "report": {
-          "title": "Compartir el informe genético",
-          "body": "Cargue el informe para que el equipo del estudio pueda revisar la variante.",
-          "count": "con una variante de MED13 revisada"
-        },
-        "surveys": {
-          "title": "Completar encuestas",
-          "body": "Empiece por el cuestionario inicial sobre los sistemas del cuerpo.",
-          "count": "completaron el cuestionario"
-        },
-        "sample": {
-          "title": "Donar una muestra",
-          "body": "Puede donar una muestra si lo desea, después de inscribirse en el estudio y dar su consentimiento. Registrarse en el banco de muestras no significa que ya haya donado. El equipo de investigación de la fundación coordina la toma de la muestra.",
-          "count": "familias inscritas en el banco de muestras"
-        },
-        "repeat": {
-          "title": "Repetir encuestas con el tiempo",
-          "body": "Repetir las mismas evaluaciones con varios meses de diferencia permite ver qué cambió.",
-          "count": "persona que respondió el cuestionario de sueño en dos ocasiones"
+        "fewer": {
+          "title": "Menos de la mitad",
+          "areas": "Las otras 13 áreas, como parto y nacimiento, oídos, nariz y garganta, huesos y pulmones",
+          "range": "En cada área, 4 o menos de 12 respondieron que sí"
         }
       },
-      "stepsAction": "Unirse al estudio de historia natural",
-      "spotlightTitle": "En detalle: habilidades cotidianas y sueño",
-      "spotlightIntro": "Además del cuestionario inicial, algunas familias completaron evaluaciones estandarizadas. Como los grupos son pequeños, mostramos cuántas personas participaron, sin publicar puntuaciones individuales.",
-      "vinelandTitle": "Habilidades cotidianas",
-      "vinelandBody": "6 personas tienen una puntuación global en Vineland-3. Esta evaluación abarca la comunicación y las habilidades de la vida diaria, sociales y motoras. El intervalo típico es de 85 a 115.",
-      "sleepTitle": "Sueño",
-      "sleepBody": "4 personas completaron el Cuestionario de Hábitos de Sueño Infantil (CSHQ). Su punto de corte de 41 está validado para edades de 4 a 10 años, y 2 de las 4 estaban en ese rango de edad. Una puntuación más alta indica más problemas de sueño.",
-      "doTitle": "Qué puede hacer",
-      "sleepDo": "Pida al equipo de atención de su hijo un cuestionario del sueño en la próxima visita.",
-      "sleepContext": "Los problemas de sueño son comunes en distintas condiciones que afectan el desarrollo. Vale la pena hablarlos con el equipo de salud; estos datos no indican que sean exclusivos de MED13.",
-      "seizuresTitle": "Convulsiones: qué episodios comentar con el equipo de salud",
-      "seizuresBody": "En el formulario de epilepsia, 1 de 6 personas cuidadoras respondió sí a su única pregunta sobre epilepsia o cualquier convulsión previa, 2 no estaban seguras y 3 respondieron no. Varias describieron episodios en las preguntas detalladas.",
-      "seizuresDo": "Si nota episodios de mirada fija u otros episodios que le preocupen, anote cuándo ocurrieron y pregunte si conviene hacer un electroencefalograma (EEG).",
-      "variantsTitle": "Variantes: la mayoría aún no se puede interpretar",
-      "curatedTitle": "Participantes inscritos cuya variante se ha revisado",
-      "curatedBody": "El equipo del registro revisó el informe genético de 9 de las 15 personas inscritas y registró su variante de MED13.",
-      "classes": {
-        "truncating": "truncante: una señal de parada prematura, un cambio en el marco de lectura o un cambio en el empalme (splicing)",
-        "missense": "de cambio de sentido (missense): cambia un aminoácido"
+      "bandKey": "Cada franja tiene 12 casillas, una por cada persona cuidadora. Las casillas de color sólido muestran el mínimo posible y las casillas con líneas muestran el máximo.",
+      "unsureNote": "Muchas personas respondieron «No estoy seguro/a», y en muchas áreas esa respuesta fue tan común como «Sí». Es una respuesta útil. Puede mostrar dónde las familias necesitan información más clara de sus equipos de salud.",
+      "bodyNote": "Estos son reportes de las personas cuidadoras, no diagnósticos. Doce personas no pueden representar a todas las que tienen MED13, y estos datos no predicen lo que vivirá una persona en particular.",
+      "progressTitle": "Cerca de 4 de cada 10 encuestas están completas",
+      "progressBody": "Las familias completaron 168 de las 410 encuestas y formularios del estudio que se les asignaron. Sabemos lo ocupados que son sus días, y cada una de esas 168 les tomó tiempo que no les sobraba.",
+      "gapsTitle": "Lo que todavía no podemos decir",
+      "gapsSmall": "Las encuestas sobre habilidades de la vida diaria, sueño, comunicación y calidad de vida tienen 6 personas o menos cada una. Son muy pocas para compartir los datos de forma segura o para sacar conclusiones.",
+      "gapsChange": "Tampoco podemos mostrar todavía cómo cambian las cosas con la edad. Para eso hay que responder las mismas encuestas de nuevo con el paso del tiempo.",
+      "helpTitle": "Cómo pueden ayudar las familias",
+      "help": {
+        "surveys": {
+          "title": "¿Ya participa? Complete sus encuestas",
+          "body": "Empiece por Salud y Desarrollo, que toma unos 15 minutos. Después, pruebe la Vineland-3, que trata sobre las habilidades de la vida diaria y toma de 20 a 45 minutos. Puede hacer una a la vez, y también puede responder «No estoy seguro/a»."
+        },
+        "report": {
+          "title": "Agregue su informe genético",
+          "body": "Suba a Matrix el informe completo del laboratorio. Por favor, no lo envíe por correo electrónico, porque Matrix es un lugar más seguro. Si ya lo subió, ya hizo su parte. Una persona capacitada lee cada informe, y algunos todavía esperan revisión."
+        },
+        "join": {
+          "title": "¿Todavía no participa?",
+          "body": "Solicite acceso en Matrix, el registro seguro administrado por COMBINEDBrain. Elija MED13 como su grupo de defensa del paciente (PAG). Solicitar acceso no lo inscribe en el estudio. Primero leerá la información y después decidirá."
+        }
       },
+      "helpContact": "Participar es siempre su decisión, y puede dejar de hacerlo en cualquier momento. Si necesita ayuda, tiene poco tiempo o tiene alguna pregunta, escriba a",
+      "aboutTitle": "Acerca de estas cifras",
+      "aboutBody": "Provienen del registro Matrix de COMBINEDBrain al 23 de diciembre de 2026, y se recopilaron bajo la supervisión del comité de ética (IRB) de COMBINEDBrain. Solo compartimos totales de grupo, sin nombres, edades ni cambios genéticos, y no mencionamos los países. Todavía no se ha revisado el informe genético de todas las personas del estudio, así que algunos problemas de salud reportados aquí pueden tener otras causas.",
+      "careNote": "Nada de lo que aparece en esta página debe guiar la atención de una persona en particular. Consulte con su equipo de salud.",
       "clinvarTitle": "En ClinVar, 425 de las 551 variantes de cambio de sentido (missense) de MED13 son de significado incierto",
       "clinvarCats": {
         "uncertain": "Incierto",
@@ -338,46 +293,9 @@
         "pathogenic": "Patogénico"
       },
       "clinvarNote": "Corte de ClinVar del 4 de septiembre de 2026. 7 de las 14 variantes missense patogénicas se concentran en dos ventanas cortas que suman 23 de 2174 residuos; una es el degrón Thr326/Pro327. Muchas familias reciben el nombre de un gen sin una respuesta clara. No existe una terapia para MED13.",
-      "variantsDo": "Lleve su informe genético a cada nueva cita y compártalo con el estudio.",
-      "gapsTitle": "Lo que estos datos aún no pueden mostrar",
-      "gaps": {
-        "severity": {
-          "title": "Gravedad y supervivencia.",
-          "body": "El registro no tiene campos para ventilación, para hospitalizaciones más allá de una pregunta de epilepsia, ni para fecha de diagnóstico, fecha de estado vital o causa de muerte. Las escalas de gravedad evaluadas por clínicos aún no tienen datos. Las 15 personas inscritas están vivas. Se han publicado dos muertes de lactantes; ninguno de esos niños está inscrito, por lo que el estudio probablemente subrepresenta los desenlaces más graves."
-        },
-        "change": {
-          "title": "Cambios con el tiempo.",
-          "body": "Una persona respondió el cuestionario de sueño dos veces, con 6 meses de diferencia. Ninguna ha repetido una evaluación de la conducta adaptativa, es decir, de las habilidades para desenvolverse en la vida diaria."
-        },
-        "detail": {
-          "title": "Detalle dentro de cada sistema.",
-          "body": "Las preguntas más detalladas aparecen solo cuando se informa un problema. Como no se les hacen a todas las familias, no mostramos esos porcentajes."
-        },
-        "genotype": {
-          "title": "Genotipo.",
-          "body": "Aún no se ha revisado el resultado genético de 6 de los 15 participantes. Por eso no se incluyen en los recuentos por variante."
-        }
-      },
-      "nextTitle": "Próximos pasos",
-      "next": {
-        "1": "Volver a hablar con las mismas 11 familias para aclarar las respuestas en las que no estaban seguras.",
-        "2": "Ayudar a que las personas inscritas completen más encuestas.",
-        "3": "Repetir las mismas evaluaciones en las mismas personas entre 12 y 24 meses después de su primera evaluación.",
-        "4": "Invitar a más familias a participar, incluidas aquellas con variantes heredadas.",
-        "5": "Revisar el resultado genético de las 6 personas que aún lo tienen pendiente."
-      },
-      "aboutTitle": "Acerca de estos datos",
-      "aboutBody": "Los datos del registro se recogen bajo supervisión del IRB de COMBINEDBrain y los informan las personas cuidadoras. No se identifica a ningún participante en esta página. 14 de 15 participantes tienen un registro de consentimiento: 14 aceptaron ser contactados sobre futuras donaciones y vincular datos clínicos a una muestra, y 12 aceptaron la recolección de EEG. Son permisos registrados, no muestras ni EEG recolectados, y permitir contactos futuros no es consentir una donación. No se presentaron las preguntas sobre donación de muestras a ningún participante.",
       "aboutPublished": "Los informes de casos publicados, reunidos por Yang y cols. (2025), describen a 28 personas de 26 familias. Son una fuente distinta y no se combinan con los recuentos del registro de esta página.",
       "aboutSimons": "Simons Searchlight tiene su propio registro de MED13. Su actualización de octubre de 2026 incluye antecedentes médicos de 15 participantes. No sabemos si hay personas inscritas en ambos registros.",
-      "simonsAction": "Ver la página de MED13 de Simons Searchlight",
-      "measuresTitle": "Qué evaluaciones se usaron y cuántas personas completaron cada una",
-      "measures": "Todas informadas por personas cuidadoras: cuestionario de sistemas del cuerpo 11; formulario para cuidadores del Pediatric Epilepsy Learning Healthcare System 6; Vineland-3, formulario completo para padres 6; Cuestionario de Hábitos de Sueño Infantil 4; Observer-Reported Communication Ability 4; lista de hitos Learn the Signs de los CDC 4; Quality of Life Inventory-Disability 3; Aberrant Behavior Checklist-Community 3; Caregiver Symptom Impression Scale, mensual 3; Nisonger Child Behavior Rating Form 2.",
-      "careNote": "Esta información es general. Para tomar decisiones sobre la atención de su hijo, consulte con su equipo de salud.",
-      "questions": "Preguntas:",
-      "vinelandStat": "puntuaron por debajo del rango típico",
-      "sleepStat": "niños de 4 a 10 años puntuaron por encima del punto de corte",
-      "statOf": "{{count}} de {{n}}"
+      "simonsAction": "Ver la página de MED13 de Simons Searchlight"
     }
   },
   "forFamilies": {

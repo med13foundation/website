@@ -220,116 +220,71 @@
     "factsLink": "MED13 at a glance",
     "recordingsLink": "Symposium recordings",
     "findingsLink": "Study findings",
-    "findingsTitle": "What our natural history study data shows so far",
-    "studyDataSchedule": "Data pulled: December 2026 · Updated quarterly · Next planned pull: February 2027",
-    "findingsIntro": "Caregivers in the MED13 Natural History Study reported involvement in 16 of 19 body systems. These figures come from the registry's December 2026 export.",
-    "findingsLimitations": "These counts are small because this disease is rare. We report counts, not percentages, for any group smaller than 20, and we publish what we find either way.",
-    "enrollAction": "Enroll or learn more",
+    "findingsTitle": "17 people have now joined the MED13 study",
+    "studyDataSchedule": "Data as of December 23, 2026 · Next update planned for February 2027",
+    "findingsIntro": "In May there were 5. Thank you to every family who enrolled, answered a survey or shared a report. This is what you have built together so far.",
     "matrixAction": "Request access to MATRIX",
-    "enrollNote": "When registering in MATRIX, select MED13 as your partner patient advocacy group (PAG). Requesting access does not automatically enroll you; review the study information and consent process.",
     "nh": {
+      "growthLabel": "People enrolled in 2026, by month",
+      "months": {
+        "may": "May",
+        "august": "August",
+        "november": "November",
+        "december": "December"
+      },
       "headlineLabel": "The study at a glance",
       "kpi": {
-        "enrolled": "people enrolled",
-        "families": "families on four continents",
-        "screener": "completed the body-system screener",
-        "variant": "have a curated MED13 variant",
-        "scored": "have a scored measure"
+        "families": "families taking part, living in 8 countries",
+        "screener": "caregivers have finished the Health and Development survey",
+        "surveys": "surveys and study forms finished",
+        "reports": "people have a genetic report on file with the study"
       },
-      "bodyTitle": "What caregivers reported, by body system",
-      "bodyIntro": "Each bar is one survey question, out of the caregivers who answered it. Solid is yes, hatched is unsure and the rest is no. We show counts, not percentages, because every group is smaller than 20.",
-      "legendLabel": "Bar key",
-      "legendYes": "Yes",
-      "legendUnsure": "Unsure",
-      "legendNo": "No",
-      "panels": {
-        "development": "Development",
-        "brain": "Brain, nerves and senses",
-        "growth": "Growth, birth and digestion",
-        "other": "Other body systems"
-      },
-      "rows": {
-        "cognitive": "Cognitive delay",
-        "speech": "Speech or language delay",
-        "motor": "Motor delay",
-        "autism": "Behavior or mental health",
-        "brainNerves": "Brain and nerves",
-        "lowTone": "Muscles",
-        "eyes": "Eyes or vision",
-        "hearing": "Ears, nose and throat",
-        "seizures": "Seizures",
-        "growth": "Growth",
-        "constipation": "Digestive system",
-        "labor": "Labor and delivery",
-        "facial": "Head, face and neck",
-        "teeth": "Teeth and mouth",
-        "bones": "Bones or limbs",
-        "lungs": "Lungs and breathing",
-        "heart": "Heart and vessels",
-        "skin": "Skin",
-        "immune": "Immune system",
-        "kidneys": "Kidneys, bladder and genitals",
-        "hormones": "Hormones",
-        "blood": "Blood",
-        "cancer": "Cancer or tumor"
-      },
-      "rowCount": "{{yes}} of {{n}}",
-      "rowUnsure": "+{{unsure}} unsure",
-      "bodyNote": "Body systems come from the caregiver body-system screener: all 11 caregivers who completed it answered every question. Seizures come from the epilepsy form (6 caregivers). Cognitive, speech and motor delay come from development measures (6 or 7 people), where delay means a Vineland-3 score below 70, a CDC milestone missed by 12 or more months, or a caregiver-reported delay. These are caregiver reports, not diagnoses. One person can appear in several rows. Counts are not limited to participants with a curated genetic result; Simons Searchlight counts only people with a pathogenic or likely pathogenic variant and no additional variants.",
-      "stepsTitle": "How families take part, and where the community is now",
-      "stepsIntro": "The study runs on the COMBINEDBrain Matrix registry. The count under each step shows how many have reached it. The median participant has finished 18% of the surveys already assigned to them.",
-      "steps": {
-        "enroll": {
-          "title": "Request access and enroll",
-          "body": "In Matrix, select MED13 in the Patient Advocacy Group (PAG) field.",
-          "count": "people enrolled"
+      "bodyTitle": "What caregivers are telling us",
+      "bodyIntro": "The Health and Development survey asks whether a loved one has had issues in 19 areas of health. These are the answers from 12 caregivers. We show ranges so that no one family’s answer can be picked out.",
+      "bands": {
+        "most": {
+          "title": "Nearly all caregivers",
+          "areas": "Brain and nervous system",
+          "range": "At least 10 of 12 said yes"
         },
-        "consent": {
-          "title": "Give consent",
-          "body": "Review the study information and consent in Matrix.",
-          "count": "with a consent record"
+        "half": {
+          "title": "About half",
+          "areas": "Behavior or mental health, muscles, digestion, growth, and eyes and vision",
+          "range": "In each area, 5 to 7 of 12 said yes"
         },
-        "report": {
-          "title": "Share the genetic report",
-          "body": "Upload it so the variant can be curated.",
-          "count": "with a curated MED13 variant"
-        },
-        "surveys": {
-          "title": "Complete surveys",
-          "body": "Start with the body-system screener.",
-          "count": "completed the screener"
-        },
-        "sample": {
-          "title": "Donate a sample",
-          "body": "Optional, after study enrollment and consent. Biorepository enrollment is not the same as having donated a sample. The foundation research team schedules collection.",
-          "count": "families enrolled in the biorepository"
-        },
-        "repeat": {
-          "title": "Repeat surveys over time",
-          "body": "The same measures, months apart, show change.",
-          "count": "person with a repeat sleep questionnaire"
+        "fewer": {
+          "title": "Fewer than half",
+          "areas": "The other 13 areas, such as labor and delivery, ears, nose and throat, bones, and lungs",
+          "range": "In each area, 4 or fewer of 12 said yes"
         }
       },
-      "stepsAction": "Join the natural history study",
-      "spotlightTitle": "Spotlight: everyday skills and sleep",
-      "spotlightIntro": "Some families completed standardized measures as well as the screener. Because these groups are small, we show counts, not individual scores.",
-      "vinelandTitle": "Everyday skills",
-      "vinelandBody": "6 people have a Vineland-3 composite score, which covers communication, daily living, social and motor skills. The typical range is 85 to 115.",
-      "sleepTitle": "Sleep",
-      "sleepBody": "4 people completed the Children's Sleep Habits Questionnaire. Its cut-off of 41 is validated for ages 4 to 10, and 2 of the 4 were in that age range. Higher scores mean more sleep problems.",
-      "doTitle": "What you can do",
-      "sleepDo": "Ask your child's care team for a sleep questionnaire at the next visit.",
-      "sleepContext": "Sleep problems are common across developmental conditions, so this is a care question, not a MED13-specific finding.",
-      "seizuresTitle": "Seizures: ask about events",
-      "seizuresBody": "On the epilepsy form, 1 of 6 caregivers answered yes to its single question on epilepsy or any past seizure, 2 were unsure and 3 said no. Several described events in the item-by-item questions.",
-      "seizuresDo": "If you see staring spells or other events, note the dates and ask about an EEG.",
-      "variantsTitle": "Variants: most cannot yet be interpreted",
-      "curatedTitle": "Enrolled participants with a curated variant",
-      "curatedBody": "9 of 15 have a curated MED13 variant: the registry team reviewed their genetic report and recorded the variant.",
-      "classes": {
-        "truncating": "truncating: an early stop, frameshift or splice change",
-        "missense": "missense: one amino acid changed"
+      "bandKey": "Each strip has 12 boxes, one for each caregiver. Solid boxes show the least it could be, and striped boxes show the most.",
+      "unsureNote": "Many caregivers answered “unsure”, and in many areas that was as common as “yes”. Unsure is a useful answer. It may show where families need clearer information from their care teams.",
+      "bodyNote": "These are caregiver reports, not diagnoses. Twelve people cannot stand for everyone with MED13, and this does not predict what any one person will experience.",
+      "progressTitle": "About 4 in 10 surveys are finished",
+      "progressBody": "Families have finished 168 of the 410 surveys and study forms assigned to them. We know how full your days are, and every one of those 168 took time you did not have to spare.",
+      "gapsTitle": "What we cannot tell you yet",
+      "gapsSmall": "Surveys on everyday skills, sleep, communication and quality of life have 6 or fewer people each. That is too few to share safely or to draw conclusions from.",
+      "gapsChange": "We also cannot yet show how things change with age. That takes the same surveys, answered again over time.",
+      "helpTitle": "How families can help",
+      "help": {
+        "surveys": {
+          "title": "In the study? Finish your surveys",
+          "body": "Start with Health and Development, which takes about 15 minutes. Next, try the Vineland-3, which covers everyday skills and takes 20 to 45 minutes. One at a time is fine, and so is answering “unsure”."
+        },
+        "report": {
+          "title": "Add your genetic report",
+          "body": "Upload the full lab report in Matrix. Please do not send it by email, because Matrix is the safer place for it. If yours is already there, you have done your part. A trained reviewer reads each report, and some are still waiting for review."
+        },
+        "join": {
+          "title": "Not in the study yet?",
+          "body": "Ask to join through Matrix, the secure registry run by COMBINEDBrain. Choose MED13 as your patient advocacy group (PAG). Asking for access does not enroll you. You will read about the study and decide after that."
+        }
       },
+      "helpContact": "Taking part is always your choice, and you can stop at any time. Stuck, short on time, or have a question? Write to",
+      "aboutTitle": "About these numbers",
+      "aboutBody": "They come from the COMBINEDBrain Matrix registry as of December 23, 2026, collected under COMBINEDBrain IRB oversight. We share group totals only, with no names, ages or gene changes, and we do not name countries. Not everyone in the study has had a genetic report reviewed yet, so some health issues reported here may have other causes.",
+      "careNote": "Nothing on this page should guide care for any one person. Please talk with your own care team.",
       "clinvarTitle": "425 of 551 MED13 missense variants in ClinVar are of uncertain significance",
       "clinvarCats": {
         "uncertain": "Uncertain",
@@ -338,46 +293,9 @@
         "pathogenic": "Pathogenic"
       },
       "clinvarNote": "ClinVar frozen pull, 4 September 2026. 7 of the 14 pathogenic missense variants fall in two short windows totalling 23 of 2,174 residues; one is the Thr326/Pro327 degron. Many families receive a gene name without a clear answer. No therapy exists for MED13.",
-      "variantsDo": "Bring your genetic report to every new appointment and share it with the study.",
-      "gapsTitle": "What these data cannot show yet",
-      "gaps": {
-        "severity": {
-          "title": "Severity and survival.",
-          "body": "The registry has no fields for ventilation, for hospital stays beyond one epilepsy item, or for diagnosis date, vital-status date or cause of death. Clinician-rated severity scales hold no data yet. All 15 enrolled participants are living. Two infant deaths are published; neither child is enrolled, so the study likely under-represents the most severe outcomes."
-        },
-        "change": {
-          "title": "Change over time.",
-          "body": "One participant has two sleep questionnaires, 6 months apart. No participant has a repeat adaptive-behavior assessment."
-        },
-        "detail": {
-          "title": "Detail within systems.",
-          "body": "Detailed modules open only after a reported problem, so their rates are conditional and not shown."
-        },
-        "genotype": {
-          "title": "Genotype.",
-          "body": "6 of 15 participants have no curated genetic result yet and are left out of variant-linked counts."
-        }
-      },
-      "nextTitle": "Next steps",
-      "next": {
-        "1": "Resolve the unsure answers with the same 11 families.",
-        "2": "Raise survey completion among enrolled participants.",
-        "3": "Repeat the same measures in the same people 12 to 24 months after their first assessment.",
-        "4": "Recruit more families, including families with inherited variants.",
-        "5": "Curate a genetic result for the 6 participants without one."
-      },
-      "aboutTitle": "About these data",
-      "aboutBody": "Registry data are collected under COMBINEDBrain IRB oversight and reported by caregivers. No participant is identified on this page. 14 of 15 participants have a consent record: 14 agreed to future-donation contact and to linking clinical data to a sample, and 12 to EEG collection. These are recorded permissions, not samples or EEGs collected, and permission for future contact is not consent to donate. Sample-donation questions were not presented to any participant.",
       "aboutPublished": "Published case reports, pooled by Yang et al. (2025), describe 28 people in 26 families. They are a separate source and are not combined with the registry counts on this page.",
       "aboutSimons": "Simons Searchlight runs a separate MED13 registry; its October 2026 update reports medical history from 15 participants. Overlap between the two registries is unknown.",
-      "simonsAction": "See the Simons Searchlight MED13 page",
-      "measuresTitle": "Measures used and how many people completed each",
-      "measures": "All caregiver report: body-system screener 11; Pediatric Epilepsy Learning Healthcare System caregiver form 6; Vineland-3 Comprehensive Parent Form 6; Children's Sleep Habits Questionnaire 4; Observer-Reported Communication Ability 4; CDC Learn the Signs milestone checklist 4; Quality of Life Inventory-Disability 3; Aberrant Behavior Checklist-Community 3; Caregiver Symptom Impression Scale, monthly 3; Nisonger Child Behavior Rating Form 2.",
-      "careNote": "Nothing on this page should guide care for an individual child. Please talk with your own care team.",
-      "questions": "Questions:",
-      "vinelandStat": "scored below the typical range",
-      "sleepStat": "children aged 4 to 10 scored above the cut-off",
-      "statOf": "{{count}} of {{n}}"
+      "simonsAction": "See the Simons Searchlight MED13 page"
     }
   },
   "forFamilies": {
